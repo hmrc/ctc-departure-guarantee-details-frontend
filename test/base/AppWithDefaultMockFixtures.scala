@@ -28,13 +28,17 @@ import org.scalatestplus.play.guice.{GuiceFakeApplicationFactory, GuiceOneAppPer
 import play.api.Application
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.inject.guice.GuiceApplicationBuilder
-import play.api.inject.{bind, Injector}
+import play.api.inject.{Injector, bind}
 import play.api.mvc.Call
 import repositories.SessionRepository
 
 import scala.concurrent.Future
 
-trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerSuite with GuiceFakeApplicationFactory with MockitoSugar {
+trait AppWithDefaultMockFixtures
+    extends BeforeAndAfterEach
+    with GuiceOneAppPerSuite
+    with GuiceFakeApplicationFactory
+    with MockitoSugar {
   self: TestSuite & SpecBase =>
 
   def injector: Injector = app.injector
@@ -48,7 +52,7 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
   override def beforeEach(): Unit = {
     reset(mockSessionRepository); reset(mockDataRetrievalActionProvider)
 
-    when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+    when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
     when(mockLockActionProvider.apply()).thenReturn(new FakeLockAction())
   }
 
@@ -56,7 +60,7 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
   final val mockDataRetrievalActionProvider: DataRetrievalActionProvider = mock[DataRetrievalActionProvider]
   final val mockLockActionProvider: LockActionProvider                   = mock[LockActionProvider]
 
-  final override def fakeApplication(): Application =
+  override final def fakeApplication(): Application =
     guiceApplicationBuilder()
       .build()
 
@@ -65,7 +69,7 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
   protected def setNoExistingUserAnswers(): Unit = setUserAnswers(None)
 
   private def setUserAnswers(userAnswers: Option[UserAnswers]): Unit =
-    when(mockDataRetrievalActionProvider.apply(any())) `thenReturn` new FakeDataRetrievalAction(userAnswers)
+    when(mockDataRetrievalActionProvider.apply(any())).`thenReturn`(new FakeDataRetrievalAction(userAnswers))
 
   protected val onwardRoute: Call = Call("GET", "/foo")
 
@@ -89,4 +93,5 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
 
   protected def guiceApplicationBuilder(): GuiceApplicationBuilder =
     defaultApplicationBuilder()
+
 }

@@ -35,13 +35,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddAnotherGuaranteeController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: AddAnotherFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  viewModelProvider: AddAnotherGuaranteeViewModelProvider,
-  view: AddAnotherGuaranteeView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: AddAnotherFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    viewModelProvider: AddAnotherGuaranteeViewModelProvider,
+    view: AddAnotherGuaranteeView
 )(implicit config: FrontendAppConfig, ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,39 +49,38 @@ class AddAnotherGuaranteeController @Inject() (
   private def form(viewModel: AddAnotherGuaranteeViewModel): Form[Boolean] =
     formProvider(viewModel.prefix, viewModel.allowMore)
 
-  def onPageLoad(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      val viewModel = viewModelProvider(request.userAnswers)
-      viewModel.count match {
-        case 0 => Redirect(routes.GuaranteeTypeController.onPageLoad(lrn, NormalMode, Index(0)))
-        case _ =>
-          val preparedForm = request.userAnswers.get(AddAnotherGuaranteePage) match {
-            case None        => form(viewModel)
-            case Some(value) => form(viewModel).fill(value)
-          }
-          Ok(view(preparedForm, lrn, viewModel))
-      }
+  def onPageLoad(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) { implicit request =>
+    val viewModel = viewModelProvider(request.userAnswers)
+    viewModel.count match {
+      case 0 => Redirect(routes.GuaranteeTypeController.onPageLoad(lrn, NormalMode, Index(0)))
+      case _ =>
+        val preparedForm = request.userAnswers.get(AddAnotherGuaranteePage) match {
+          case None        => form(viewModel)
+          case Some(value) => form(viewModel).fill(value)
+        }
+        Ok(view(preparedForm, lrn, viewModel))
+    }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      val viewModel = viewModelProvider(request.userAnswers)
-      form(viewModel)
-        .bindFromRequest()
-        .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, viewModel))),
-          value =>
-            AddAnotherGuaranteePage
-              .writeToUserAnswers(value)
-              .updateTask()
-              .writeToSession(sessionRepository)
-              .and {
-                if (value) {
-                  _.navigateTo(routes.GuaranteeTypeController.onPageLoad(lrn, NormalMode, viewModel.nextIndex).url)
-                } else {
-                  _.navigateTo(config.taskListUrl(lrn))
-                }
+  def onSubmit(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn).async { implicit request =>
+    val viewModel = viewModelProvider(request.userAnswers)
+    form(viewModel)
+      .bindFromRequest()
+      .fold(
+        formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, viewModel))),
+        value =>
+          AddAnotherGuaranteePage
+            .writeToUserAnswers(value)
+            .updateTask()
+            .writeToSession(sessionRepository)
+            .and {
+              if (value) {
+                _.navigateTo(routes.GuaranteeTypeController.onPageLoad(lrn, NormalMode, viewModel.nextIndex).url)
+              } else {
+                _.navigateTo(config.taskListUrl(lrn))
               }
-        )
+            }
+      )
   }
+
 }

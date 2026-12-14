@@ -25,8 +25,8 @@ import utils.cyaHelpers.GuaranteeDetailsCheckYourAnswersHelper
 import javax.inject.Inject
 
 case class AddAnotherGuaranteeViewModel(
-  override val listItems: Seq[ListItem],
-  onSubmitCall: Call
+    override val listItems: Seq[ListItem],
+    onSubmitCall: Call
 ) extends AddAnotherViewModel {
   override val prefix: String = "addAnotherGuarantee"
 
@@ -35,12 +35,16 @@ case class AddAnotherGuaranteeViewModel(
 
 object AddAnotherGuaranteeViewModel {
 
-  def apply(userAnswers: UserAnswers)(implicit messages: Messages, config: FrontendAppConfig): AddAnotherGuaranteeViewModel =
+  def apply(
+      userAnswers: UserAnswers
+  )(implicit messages: Messages, config: FrontendAppConfig): AddAnotherGuaranteeViewModel =
     new AddAnotherGuaranteeViewModelProvider()(userAnswers)
 
   class AddAnotherGuaranteeViewModelProvider @Inject() {
 
-    def apply(userAnswers: UserAnswers)(implicit messages: Messages, config: FrontendAppConfig): AddAnotherGuaranteeViewModel = {
+    def apply(
+        userAnswers: UserAnswers
+    )(implicit messages: Messages, config: FrontendAppConfig): AddAnotherGuaranteeViewModel = {
       val helper = new GuaranteeDetailsCheckYourAnswersHelper(userAnswers, NormalMode)
 
       val listItems = helper.listItems.collect {
@@ -53,5 +57,7 @@ object AddAnotherGuaranteeViewModel {
         onSubmitCall = controllers.routes.AddAnotherGuaranteeController.onSubmit(userAnswers.lrn)
       )
     }
+
   }
+
 }

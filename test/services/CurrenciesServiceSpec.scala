@@ -58,4 +58,5 @@ class CurrenciesServiceSpec extends SpecBase with BeforeAndAfterEach with Genera
       }
     }
   }
+
 }

@@ -31,17 +31,17 @@ class RemoveGuaranteeYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "guarantee.removeGuaranteeYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Guarantee details")
+  behave.like(pageWithSectionCaption("Guarantee details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithInsetText(insetText)
+  behave.like(pageWithInsetText(insetText))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

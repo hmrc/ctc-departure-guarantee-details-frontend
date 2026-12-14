@@ -33,14 +33,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class LiabilityAmountController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: GuaranteeNavigatorProvider,
-  formProvider: MoneyFormProvider,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: LiabilityAmountView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: GuaranteeNavigatorProvider,
+    formProvider: MoneyFormProvider,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: LiabilityAmountView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -49,31 +49,34 @@ class LiabilityAmountController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage(CurrencyPage(index))) {
-      implicit request =>
-        val preparedForm = request.userAnswers.get(LiabilityAmountPage(index)) match {
-          case None        => form
-          case Some(value) => form.fill(value)
-        }
-        Ok(view(preparedForm, lrn, mode, index, request.arg.symbol))
+    .andThen(getMandatoryPage(CurrencyPage(index))) { implicit request =>
+      val preparedForm = request.userAnswers.get(LiabilityAmountPage(index)) match {
+        case None        => form
+        case Some(value) => form.fill(value)
+      }
+      Ok(view(preparedForm, lrn, mode, index, request.arg.symbol))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(CurrencyPage(index)))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, index, request.arg.symbol))),
-            {
-              case v: BigDecimal if v == 0 =>
-                Future.successful(Redirect(routes.AddDefaultLiabilityAmountController.onPageLoad(lrn, mode, index)))
-              case value =>
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
-                LiabilityAmountPage(index).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, index, request.arg.symbol))),
+          {
+            case v: BigDecimal if v == 0 =>
+              Future.successful(Redirect(routes.AddDefaultLiabilityAmountController.onPageLoad(lrn, mode, index)))
+            case value =>
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
+              LiabilityAmountPage(index)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+          }
+        )
     }
+
 }

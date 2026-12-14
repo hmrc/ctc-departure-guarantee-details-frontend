@@ -27,12 +27,18 @@ case class GuaranteeViewModel(section: Section)
 
 object GuaranteeViewModel {
 
-  def apply(userAnswers: UserAnswers, index: Index)(implicit messages: Messages, config: FrontendAppConfig): GuaranteeViewModel =
+  def apply(userAnswers: UserAnswers, index: Index)(
+      implicit messages: Messages,
+      config: FrontendAppConfig
+  ): GuaranteeViewModel =
     new GuaranteeViewModelProvider()(userAnswers, index)
 
   class GuaranteeViewModelProvider @Inject() {
 
-    def apply(userAnswers: UserAnswers, index: Index)(implicit messages: Messages, config: FrontendAppConfig): GuaranteeViewModel = {
+    def apply(
+        userAnswers: UserAnswers,
+        index: Index
+    )(implicit messages: Messages, config: FrontendAppConfig): GuaranteeViewModel = {
       val helper = new GuaranteeCheckYourAnswersHelper(userAnswers, CheckMode, index)
 
       val rows = Seq(
@@ -48,5 +54,7 @@ object GuaranteeViewModel {
 
       new GuaranteeViewModel(Section(rows))
     }
+
   }
+
 }

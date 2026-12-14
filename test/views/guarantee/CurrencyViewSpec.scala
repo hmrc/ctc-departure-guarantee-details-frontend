@@ -34,24 +34,26 @@ class CurrencyViewSpec extends InputSelectViewBehaviours[CurrencyCode] {
   override def applyView(form: Form[CurrencyCode]): HtmlFormat.Appendable =
     injector.instanceOf[CurrencyView].apply(form, lrn, values, NormalMode, index)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[CurrencyCode] = arbitraryCurrencyCode
+  override implicit val arbitraryT: Arbitrary[CurrencyCode] = arbitraryCurrencyCode
 
   override val prefix: String = "guarantee.currency"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Guarantee details")
+  behave.like(pageWithSectionCaption("Guarantee details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent(
-    "p",
-    "The liability is the amount needed to cover the duty at risk if the goods are not delivered to the office of destination as expected."
+  behave.like(
+    pageWithContent(
+      "p",
+      "The liability is the amount needed to cover the duty at risk if the goods are not delivered to the office of destination as expected."
+    )
   )
 
-  behave like pageWithSelect()
+  behave.like(pageWithSelect())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

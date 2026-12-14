@@ -35,14 +35,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class GuaranteeTypeController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: GuaranteeNavigatorProvider,
-  actions: Actions,
-  guaranteeTypesService: GuaranteeTypesService,
-  formProvider: EnumerableFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: GuaranteeTypeView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: GuaranteeNavigatorProvider,
+    actions: Actions,
+    guaranteeTypesService: GuaranteeTypesService,
+    formProvider: EnumerableFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: GuaranteeTypeView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -52,36 +52,34 @@ class GuaranteeTypeController @Inject() (
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .async {
-      implicit request =>
-        guaranteeTypesService.getGuaranteeTypes(request.userAnswers).map {
-          guaranteeTypes =>
-            val preparedForm = request.userAnswers.get(GuaranteeTypePage(index)) match {
-              case None        => form(guaranteeTypes)
-              case Some(value) => form(guaranteeTypes).fill(value)
-            }
-
-            Ok(view(preparedForm, lrn, guaranteeTypes, mode, index))
+    .async { implicit request =>
+      guaranteeTypesService.getGuaranteeTypes(request.userAnswers).map { guaranteeTypes =>
+        val preparedForm = request.userAnswers.get(GuaranteeTypePage(index)) match {
+          case None        => form(guaranteeTypes)
+          case Some(value) => form(guaranteeTypes).fill(value)
         }
+
+        Ok(view(preparedForm, lrn, guaranteeTypes, mode, index))
+      }
     }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      guaranteeTypesService.getGuaranteeTypes(request.userAnswers).flatMap {
-        guaranteeTypes =>
-          form(guaranteeTypes)
-            .bindFromRequest()
-            .fold(
-              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, guaranteeTypes, mode, index))),
-              value => {
-                val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
-                GuaranteeTypePage(index)
-                  .writeToUserAnswers(value)
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateWith(navigator)
-              }
-            )
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
+      guaranteeTypesService.getGuaranteeTypes(request.userAnswers).flatMap { guaranteeTypes =>
+        form(guaranteeTypes)
+          .bindFromRequest()
+          .fold(
+            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, guaranteeTypes, mode, index))),
+            value => {
+              val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
+              GuaranteeTypePage(index)
+                .writeToUserAnswers(value)
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateWith(navigator)
+            }
+          )
       }
-  }
+    }
+
 }

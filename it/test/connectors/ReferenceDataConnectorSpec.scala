@@ -29,7 +29,11 @@ import play.api.inject.guice.GuiceApplicationBuilder
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 
-class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler with ScalaCheckPropertyChecks with EitherValues {
+class ReferenceDataConnectorSpec
+    extends ItSpecBase
+    with WireMockServerHandler
+    with ScalaCheckPropertyChecks
+    with EitherValues {
 
   private val baseUrl = "customs-reference-data/test-only"
 
@@ -54,17 +58,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val responseJson: String =
         s"""
-            |[
-            |  {
-            |    "key": "GBP",
-            |    "value": "Sterling"
-            |  },
-            |  {
-            |    "key": "CHF",
-            |    "value": "Swiss Franc"
-            |  }
-            |]
-            |""".stripMargin
+           |[
+           |  {
+           |    "key": "GBP",
+           |    "value": "Sterling"
+           |  },
+           |  {
+           |    "key": "CHF",
+           |    "value": "Swiss Franc"
+           |  }
+           |]
+           |""".stripMargin
 
       "must return a successful future response with a sequence of currency codes" in {
         server.stubFor(
@@ -81,14 +85,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
         connector.getCurrencyCodes().futureValue.value mustEqual expectedResult
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getCurrencyCodes())
 
-      }
-
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getCurrencyCodes())
-      }
     }
 
     "getGuaranteeTypes" - {
@@ -97,17 +98,17 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val responseJson: String =
         s"""
-             |[
-             |  {
-             |    "key": "0",
-             |    "value": "Description 0"
-             |  },
-             |  {
-             |    "key": "1",
-             |    "value": "Description 1"
-             |  }
-             |]
-             |""".stripMargin
+           |[
+           |  {
+           |    "key": "0",
+           |    "value": "Description 0"
+           |  },
+           |  {
+           |    "key": "1",
+           |    "value": "Description 1"
+           |  }
+           |]
+           |""".stripMargin
 
       "must return a successful future response with a sequence of guarantee types" in {
 
@@ -126,13 +127,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getGuaranteeTypes())
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getGuaranteeTypes())
-      }
     }
 
     "getGuaranteeType" - {
@@ -140,13 +139,13 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       val responseJson: String =
         s"""
-            |[
-            |  {
-            |    "key": "0",
-            |    "value": "Description 0"
-            |  }
-            |]
-            |""".stripMargin
+           |[
+           |  {
+           |    "key": "0",
+           |    "value": "Description 0"
+           |  }
+           |]
+           |""".stripMargin
 
       "must return a successful future response with a sequence of guarantee types" in {
         server.stubFor(
@@ -161,13 +160,11 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
 
       }
 
-      "must throw a NoReferenceDataFoundException for an empty response" in {
+      "must throw a NoReferenceDataFoundException for an empty response" in
         checkNoReferenceDataFoundResponse(url, connector.getGuaranteeType("0"))
-      }
 
-      "must return an exception when an error response is returned" in {
+      "must return an exception when an error response is returned" in
         checkErrorResponse(url, connector.getGuaranteeType("0"))
-      }
 
     }
   }
@@ -185,18 +182,18 @@ class ReferenceDataConnectorSpec extends ItSpecBase with WireMockServerHandler w
   private def checkErrorResponse(url: String, result: => Future[Either[Exception, ?]]): Assertion = {
     val errorResponses: Gen[Int] = Gen.chooseNum(400: Int, 599: Int)
 
-    forAll(errorResponses) {
-      errorResponse =>
-        server.stubFor(
-          get(urlEqualTo(url))
-            .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
-            .willReturn(
-              aResponse()
-                .withStatus(errorResponse)
-            )
-        )
+    forAll(errorResponses) { errorResponse =>
+      server.stubFor(
+        get(urlEqualTo(url))
+          .withHeader("Accept", equalTo("application/vnd.hmrc.2.0+json"))
+          .willReturn(
+            aResponse()
+              .withStatus(errorResponse)
+          )
+      )
 
-        result.futureValue.left.value mustBe an[Exception]
+      result.futureValue.left.value mustBe an[Exception]
     }
   }
+
 }

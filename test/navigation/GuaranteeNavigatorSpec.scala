@@ -43,14 +43,13 @@ class GuaranteeNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with
             .setValue(DeclarationTypePage, declarationType)
             .setValue(GuaranteeTypePage(index), guaranteeType)
 
-          forAll(arbitraryGuaranteeAnswers(initialAnswers, index), arbitrary[Mode]) {
-            (answers, mode) =>
-              val navigatorProvider = new GuaranteeNavigatorProviderImpl()(mockFrontendAppConfig)
-              val navigator         = navigatorProvider.apply(mode, index)
+          forAll(arbitraryGuaranteeAnswers(initialAnswers, index), arbitrary[Mode]) { (answers, mode) =>
+            val navigatorProvider = new GuaranteeNavigatorProviderImpl()(mockFrontendAppConfig)
+            val navigator         = navigatorProvider.apply(mode, index)
 
-              navigator
-                .nextPage(answers)
-                .mustEqual(controllers.guarantee.routes.CheckYourAnswersController.onPageLoad(answers.lrn, index))
+            navigator
+              .nextPage(answers)
+              .mustEqual(controllers.guarantee.routes.CheckYourAnswersController.onPageLoad(answers.lrn, index))
           }
         }
       }
@@ -63,17 +62,17 @@ class GuaranteeNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with
             .setValue(DeclarationTypePage, declarationType)
             .setValue(GuaranteeTypePage(index), guaranteeType)
 
-          forAll(arbitraryGuaranteeAnswers(initialAnswers, index), arbitrary[Mode]) {
-            (answers, mode) =>
-              val navigatorProvider = new GuaranteeNavigatorProviderImpl()(mockFrontendAppConfig)
-              val navigator         = navigatorProvider.apply(mode, index)
+          forAll(arbitraryGuaranteeAnswers(initialAnswers, index), arbitrary[Mode]) { (answers, mode) =>
+            val navigatorProvider = new GuaranteeNavigatorProviderImpl()(mockFrontendAppConfig)
+            val navigator         = navigatorProvider.apply(mode, index)
 
-              navigator
-                .nextPage(answers)
-                .mustEqual(controllers.routes.AddAnotherGuaranteeController.onPageLoad(answers.lrn))
+            navigator
+              .nextPage(answers)
+              .mustEqual(controllers.routes.AddAnotherGuaranteeController.onPageLoad(answers.lrn))
           }
         }
       }
     }
   }
+
 }

@@ -31,4 +31,5 @@ case class LiabilityAmountPage(index: Index) extends QuestionPage[BigDecimal] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.LiabilityAmountController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

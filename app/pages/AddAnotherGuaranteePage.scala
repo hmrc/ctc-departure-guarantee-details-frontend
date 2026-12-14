@@ -30,4 +30,5 @@ case object AddAnotherGuaranteePage extends AddAnotherPage {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddAnotherGuaranteeController.onPageLoad(userAnswers.lrn))
+
 }

@@ -34,32 +34,29 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class GuaranteeAddedTIRController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: GuaranteeAddedTIRView,
-  config: FrontendAppConfig,
-  service: GuaranteeTypesService
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: GuaranteeAddedTIRView,
+    config: FrontendAppConfig,
+    service: GuaranteeTypesService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
 
-  def onPageLoad(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      Ok(view(lrn))
+  def onPageLoad(lrn: LocalReferenceNumber): Action[AnyContent] =
+    actions.requireData(lrn)(implicit request => Ok(view(lrn)))
+
+  def onSubmit(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn).async { implicit request =>
+    service.getGuaranteeType(TIRGuarantee).flatMap { guaranteeType =>
+      GuaranteeTypePage(Index(0))
+        .writeToUserAnswers(guaranteeType)
+        .updateTask()
+        .writeToSession(sessionRepository)
+        .navigateTo(config.taskListUrl(lrn))
+    }
   }
 
-  def onSubmit(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
-      service.getGuaranteeType(TIRGuarantee).flatMap {
-        guaranteeType =>
-          GuaranteeTypePage(Index(0))
-            .writeToUserAnswers(guaranteeType)
-            .updateTask()
-            .writeToSession(sessionRepository)
-            .navigateTo(config.taskListUrl(lrn))
-      }
-  }
 }

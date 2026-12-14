@@ -29,4 +29,5 @@ class CurrencyPageSpec extends PageBehaviours {
 
     beRemovable[CurrencyCode](CurrencyPage(index))
   }
+
 }

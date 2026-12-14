@@ -25,20 +25,25 @@ import play.api.mvc.{ActionBuilder, AnyContent, Call}
 import javax.inject.Inject
 
 class Actions @Inject() (
-  identifierAction: IdentifierAction,
-  dataRetrievalActionProvider: DataRetrievalActionProvider,
-  dataRequiredAction: DataRequiredActionProvider,
-  lockAction: LockActionProvider,
-  dependentTasksAction: DependentTasksAction,
-  indexRequiredAction: IndexRequiredActionProvider
+    identifierAction: IdentifierAction,
+    dataRetrievalActionProvider: DataRetrievalActionProvider,
+    dataRequiredAction: DataRequiredActionProvider,
+    lockAction: LockActionProvider,
+    dependentTasksAction: DependentTasksAction,
+    indexRequiredAction: IndexRequiredActionProvider
 ) {
 
   def getData(lrn: LocalReferenceNumber): ActionBuilder[OptionalDataRequest, AnyContent] =
-    identifierAction andThen dataRetrievalActionProvider(lrn)
+    identifierAction.andThen(dataRetrievalActionProvider(lrn))
 
   def requireData(lrn: LocalReferenceNumber): ActionBuilder[DataRequest, AnyContent] =
-    getData(lrn) andThen dataRequiredAction(lrn) andThen lockAction() andThen dependentTasksAction
+    getData(lrn).andThen(dataRequiredAction(lrn)).andThen(lockAction()).andThen(dependentTasksAction)
 
-  def requireIndex(lrn: LocalReferenceNumber, section: Section[JsObject], addAnother: => Call): ActionBuilder[DataRequest, AnyContent] =
-    requireData(lrn) andThen indexRequiredAction(section, addAnother)
+  def requireIndex(
+      lrn: LocalReferenceNumber,
+      section: Section[JsObject],
+      addAnother: => Call
+  ): ActionBuilder[DataRequest, AnyContent] =
+    requireData(lrn).andThen(indexRequiredAction(section, addAnother))
+
 }

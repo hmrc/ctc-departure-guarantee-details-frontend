@@ -29,17 +29,17 @@ class AddLiabilityYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "guarantee.addLiabilityYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This includes the liability currency and amount.")
+  behave.like(pageWithContent("p", "This includes the liability currency and amount."))
 
-  behave like pageWithHint("Adding a liability is optional.")
+  behave.like(pageWithHint("Adding a liability is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

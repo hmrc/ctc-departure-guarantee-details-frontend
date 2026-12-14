@@ -36,36 +36,46 @@ class MoneyFormProviderSpec extends DoubleFieldBehaviours with BigDecimalFieldBe
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxBits, Gen.numChar)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxBits, Gen.numChar)
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like doubleField(
-      form = form,
-      fieldName = fieldName,
-      nonNumericError = FormError(fieldName, invalidCharactersKey)
+    behave.like(
+      doubleField(
+        form = form,
+        fieldName = fieldName,
+        nonNumericError = FormError(fieldName, invalidCharactersKey)
+      )
     )
 
-    behave like doubleFieldWithMaximum(
-      form = form,
-      fieldName = fieldName,
-      maxBits = maxBits,
-      expectedError = FormError(fieldName, invalidValueKey)
+    behave.like(
+      doubleFieldWithMaximum(
+        form = form,
+        fieldName = fieldName,
+        maxBits = maxBits,
+        expectedError = FormError(fieldName, invalidValueKey)
+      )
     )
 
-    behave like doubleFieldWithMinimum(
-      form = form,
-      fieldName = fieldName,
-      minimum = 0,
-      expectedError = FormError(fieldName, invalidCharactersKey)
+    behave.like(
+      doubleFieldWithMinimum(
+        form = form,
+        fieldName = fieldName,
+        minimum = 0,
+        expectedError = FormError(fieldName, invalidCharactersKey)
+      )
     )
 
     "must not allow more than 2 decimal places" in {
@@ -101,4 +111,5 @@ class MoneyFormProviderSpec extends DoubleFieldBehaviours with BigDecimalFieldBe
       }
     }
   }
+
 }

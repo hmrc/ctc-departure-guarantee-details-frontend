@@ -36,35 +36,32 @@ class GuaranteeDetailsNavigatorSpec extends SpecBase with ScalaCheckPropertyChec
       "when TIR declaration type" - {
         "must redirect to 'TIR guarantee added' page" in {
           val initialAnswers = emptyUserAnswers.setValue(DeclarationTypePage, TIR)
-          forAll(arbitraryGuaranteeDetailsAnswers(initialAnswers), arbitrary[Mode]) {
-            (answers, mode) =>
-              val navigatorProvider = new GuaranteeDetailsNavigatorProviderImpl()(mockFrontendAppConfig)
-              val navigator         = navigatorProvider.apply(mode)
+          forAll(arbitraryGuaranteeDetailsAnswers(initialAnswers), arbitrary[Mode]) { (answers, mode) =>
+            val navigatorProvider = new GuaranteeDetailsNavigatorProviderImpl()(mockFrontendAppConfig)
+            val navigator         = navigatorProvider.apply(mode)
 
-              navigator
-                .nextPage(answers)
-                .mustEqual(routes.GuaranteeAddedTIRController.onPageLoad(answers.lrn))
+            navigator
+              .nextPage(answers)
+              .mustEqual(routes.GuaranteeAddedTIRController.onPageLoad(answers.lrn))
           }
         }
       }
 
       "when non-TIR declaration type" - {
-        "must redirect to 'add another guarantee' page" in {
-          forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) {
-            declarationType =>
-              val initialAnswers = emptyUserAnswers.setValue(DeclarationTypePage, declarationType)
-              forAll(arbitraryGuaranteeDetailsAnswers(initialAnswers), arbitrary[Mode]) {
-                (answers, mode) =>
-                  val navigatorProvider = new GuaranteeDetailsNavigatorProviderImpl()(mockFrontendAppConfig)
-                  val navigator         = navigatorProvider.apply(mode)
+        "must redirect to 'add another guarantee' page" in
+          forAll(arbitrary[String](arbitraryNonTIRDeclarationType)) { declarationType =>
+            val initialAnswers = emptyUserAnswers.setValue(DeclarationTypePage, declarationType)
+            forAll(arbitraryGuaranteeDetailsAnswers(initialAnswers), arbitrary[Mode]) { (answers, mode) =>
+              val navigatorProvider = new GuaranteeDetailsNavigatorProviderImpl()(mockFrontendAppConfig)
+              val navigator         = navigatorProvider.apply(mode)
 
-                  navigator
-                    .nextPage(answers)
-                    .mustEqual(routes.AddAnotherGuaranteeController.onPageLoad(answers.lrn))
-              }
+              navigator
+                .nextPage(answers)
+                .mustEqual(routes.AddAnotherGuaranteeController.onPageLoad(answers.lrn))
+            }
           }
-        }
       }
     }
   }
+
 }

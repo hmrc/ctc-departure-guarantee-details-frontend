@@ -31,4 +31,5 @@ case class OtherReferencePage(index: Index) extends QuestionPage[String] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.OtherReferenceController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

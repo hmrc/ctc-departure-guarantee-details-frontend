@@ -28,4 +28,5 @@ class ReferenceNumberPageSpec extends PageBehaviours {
 
     beRemovable[String](ReferenceNumberPage(index))
   }
+
 }

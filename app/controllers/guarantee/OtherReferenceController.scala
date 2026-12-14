@@ -37,14 +37,14 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class OtherReferenceController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: GuaranteeNavigatorProvider,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  formProvider: OtherReferenceFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: OtherReferenceView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: GuaranteeNavigatorProvider,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    formProvider: OtherReferenceFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: OtherReferenceView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -53,50 +53,53 @@ class OtherReferenceController @Inject() (
 
   private def form(prefix: String): Form[String] = formProvider(prefix)
 
-  private def getValidPrefixOrRedirect(implicit request: Request): Either[(LocalReferenceNumber, Mode, Index) => Result, String] =
+  private def getValidPrefixOrRedirect(
+      implicit request: Request
+  ): Either[(LocalReferenceNumber, Mode, Index) => Result, String] =
     request.arg.code match {
       case CashDepositGuarantee =>
         Right("guarantee.otherReference.option3")
       case NotRequiredByPublicBodiesGuarantee =>
         Right("guarantee.otherReference.option8")
       case _ =>
-        Left(
-          (lrn, mode, index) => Redirect(routes.GuaranteeTypeController.onPageLoad(lrn, mode, index))
-        )
+        Left((lrn, mode, index) => Redirect(routes.GuaranteeTypeController.onPageLoad(lrn, mode, index)))
     }
 
   def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage(GuaranteeTypePage(index))) {
-      implicit request =>
-        getValidPrefixOrRedirect match {
-          case Left(redirect) => redirect(lrn, mode, index)
-          case Right(prefix) =>
-            val preparedForm = request.userAnswers.get(OtherReferencePage(index)) match {
-              case None        => form(prefix)
-              case Some(value) => form(prefix).fill(value)
-            }
-            Ok(view(preparedForm, lrn, mode, index, prefix))
-        }
+    .andThen(getMandatoryPage(GuaranteeTypePage(index))) { implicit request =>
+      getValidPrefixOrRedirect match {
+        case Left(redirect) => redirect(lrn, mode, index)
+        case Right(prefix) =>
+          val preparedForm = request.userAnswers.get(OtherReferencePage(index)) match {
+            case None        => form(prefix)
+            case Some(value) => form(prefix).fill(value)
+          }
+          Ok(view(preparedForm, lrn, mode, index, prefix))
+      }
     }
 
   def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
     .andThen(getMandatoryPage(GuaranteeTypePage(index)))
-    .async {
-      implicit request =>
-        getValidPrefixOrRedirect match {
-          case Left(redirect) => Future.successful(redirect(lrn, mode, index))
-          case Right(prefix) =>
-            form(prefix)
-              .bindFromRequest()
-              .fold(
-                formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, index, prefix))),
-                value => {
-                  val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
-                  OtherReferencePage(index).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
-                }
-              )
-        }
+    .async { implicit request =>
+      getValidPrefixOrRedirect match {
+        case Left(redirect) => Future.successful(redirect(lrn, mode, index))
+        case Right(prefix) =>
+          form(prefix)
+            .bindFromRequest()
+            .fold(
+              formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, index, prefix))),
+              value => {
+                val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
+                OtherReferencePage(index)
+                  .writeToUserAnswers(value)
+                  .updateTask()
+                  .writeToSession(sessionRepository)
+                  .navigateWith(navigator)
+              }
+            )
+      }
     }
+
 }

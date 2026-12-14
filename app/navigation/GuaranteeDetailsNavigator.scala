@@ -23,10 +23,12 @@ import models.journeyDomain.{GuaranteeDetailsDomain, UserAnswersReader}
 import javax.inject.{Inject, Singleton}
 
 @Singleton
-class GuaranteeDetailsNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig) extends GuaranteeDetailsNavigatorProvider {
+class GuaranteeDetailsNavigatorProviderImpl @Inject() (implicit appConfig: FrontendAppConfig)
+    extends GuaranteeDetailsNavigatorProvider {
 
   def apply(mode: Mode): UserAnswersNavigator =
     new GuaranteeDetailsNavigator(mode)
+
 }
 
 trait GuaranteeDetailsNavigatorProvider {
@@ -34,12 +36,12 @@ trait GuaranteeDetailsNavigatorProvider {
   def apply(mode: Mode): UserAnswersNavigator
 }
 
-class GuaranteeDetailsNavigator(override val mode: Mode)(implicit
-  override val appConfig: FrontendAppConfig
-) extends UserAnswersNavigator {
+class GuaranteeDetailsNavigator(override val mode: Mode)(implicit override val appConfig: FrontendAppConfig)
+    extends UserAnswersNavigator {
 
   override type T = GuaranteeDetailsDomain
 
-  implicit override val reader: UserAnswersReader[GuaranteeDetailsDomain] =
+  override implicit val reader: UserAnswersReader[GuaranteeDetailsDomain] =
     GuaranteeDetailsDomain.userAnswersReader
+
 }

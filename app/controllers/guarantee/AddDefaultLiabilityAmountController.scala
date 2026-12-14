@@ -33,26 +33,24 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AddDefaultLiabilityAmountController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  navigatorProvider: GuaranteeNavigatorProvider,
-  view: AddDefaultLiabilityAmountView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    navigatorProvider: GuaranteeNavigatorProvider,
+    view: AddDefaultLiabilityAmountView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider("guarantee.addDefaultLiabilityAmountYesNo")
 
-  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      Ok(view(form, lrn, mode, index))
-  }
+  def onPageLoad(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] =
+    actions.requireData(lrn)(implicit request => Ok(view(form, lrn, mode, index)))
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
@@ -70,5 +68,6 @@ class AddDefaultLiabilityAmountController @Inject() (
               Future.successful(Redirect(routes.LiabilityAmountController.onPageLoad(lrn, mode, index)))
           }
         )
-  }
+    }
+
 }

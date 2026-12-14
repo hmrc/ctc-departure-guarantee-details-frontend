@@ -24,7 +24,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.external.DeclarationTypePage
 import viewModels.AddAnotherGuaranteeViewModel.AddAnotherGuaranteeViewModelProvider
 
-class AddAnotherGuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with Generators with ScalaCheckPropertyChecks {
+class AddAnotherGuaranteeViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with Generators
+    with ScalaCheckPropertyChecks {
 
   "must get list items" - {
 
@@ -53,20 +57,17 @@ class AddAnotherGuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockF
 
       val formatter = java.text.NumberFormat.getIntegerInstance
 
-      (2 until frontendAppConfig.maxGuarantees).map {
-        count =>
-          val userAnswers = (0 until count).foldLeft(popUa) {
-            (acc, i) =>
-              arbitraryGuaranteeAnswers(acc, Index(i)).sample.value
-          }
+      (2 until frontendAppConfig.maxGuarantees).map { count =>
+        val userAnswers =
+          (0 until count).foldLeft(popUa)((acc, i) => arbitraryGuaranteeAnswers(acc, Index(i)).sample.value)
 
-          val result = new AddAnotherGuaranteeViewModelProvider()(userAnswers)
+        val result = new AddAnotherGuaranteeViewModelProvider()(userAnswers)
 
-          result.listItems.length mustEqual count
-          result.title mustEqual s"You have added ${formatter.format(count)} guarantees"
-          result.heading mustEqual s"You have added ${formatter.format(count)} guarantees"
-          result.legend mustEqual "Do you want to add another guarantee?"
-          result.maxLimitLabel mustEqual "You cannot add any more guarantees. To add another guarantee, you need to remove one first."
+        result.listItems.length mustEqual count
+        result.title mustEqual s"You have added ${formatter.format(count)} guarantees"
+        result.heading mustEqual s"You have added ${formatter.format(count)} guarantees"
+        result.legend mustEqual "Do you want to add another guarantee?"
+        result.maxLimitLabel mustEqual "You cannot add any more guarantees. To add another guarantee, you need to remove one first."
 
       }
 

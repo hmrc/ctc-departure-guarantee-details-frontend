@@ -37,10 +37,12 @@ import scala.concurrent.Future
 
 class AddDefaultLiabilityAmountControllerTest extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val formProvider                  = new YesNoFormProvider()
-  private val form                          = formProvider("guarantee.addDefaultLiabilityAmountYesNo")
-  private val mode                          = NormalMode
-  private lazy val addDefaultLiabilityRoute = routes.AddDefaultLiabilityAmountController.onPageLoad(lrn, mode, index).url
+  private val formProvider = new YesNoFormProvider()
+  private val form         = formProvider("guarantee.addDefaultLiabilityAmountYesNo")
+  private val mode         = NormalMode
+
+  private lazy val addDefaultLiabilityRoute =
+    routes.AddDefaultLiabilityAmountController.onPageLoad(lrn, mode, index).url
 
   private val currency = arbitrary[CurrencyCode].sample.value
 
@@ -70,7 +72,7 @@ class AddDefaultLiabilityAmountControllerTest extends SpecBase with AppWithDefau
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -92,7 +94,7 @@ class AddDefaultLiabilityAmountControllerTest extends SpecBase with AppWithDefau
 
     "must redirect to the liability amount page when valid data and a false is submitted" in {
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -151,4 +153,5 @@ class AddDefaultLiabilityAmountControllerTest extends SpecBase with AppWithDefau
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

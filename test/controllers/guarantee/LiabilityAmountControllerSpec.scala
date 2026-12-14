@@ -36,13 +36,16 @@ import scala.concurrent.Future
 
 class LiabilityAmountControllerSpec extends SpecBase with AppWithDefaultMockFixtures with Generators {
 
-  private val formProvider                  = new MoneyFormProvider()
-  private val form                          = formProvider("guarantee.liabilityAmount")
-  private val mode                          = NormalMode
-  private lazy val referenceNumberRoute     = routes.LiabilityAmountController.onPageLoad(lrn, mode, index).url
-  private lazy val addDefaultLiabilityRoute = routes.AddDefaultLiabilityAmountController.onPageLoad(lrn, mode, index).url
-  private val validAnswer: BigDecimal       = 999.99
-  private val zeroAmount: BigDecimal        = 0
+  private val formProvider              = new MoneyFormProvider()
+  private val form                      = formProvider("guarantee.liabilityAmount")
+  private val mode                      = NormalMode
+  private lazy val referenceNumberRoute = routes.LiabilityAmountController.onPageLoad(lrn, mode, index).url
+
+  private lazy val addDefaultLiabilityRoute =
+    routes.AddDefaultLiabilityAmountController.onPageLoad(lrn, mode, index).url
+
+  private val validAnswer: BigDecimal = 999.99
+  private val zeroAmount: BigDecimal  = 0
 
   private val currency = arbitrary[CurrencyCode].sample.value
 
@@ -97,7 +100,7 @@ class LiabilityAmountControllerSpec extends SpecBase with AppWithDefaultMockFixt
       val userAnswers = emptyUserAnswers.setValue(CurrencyPage(index), currency)
       setExistingUserAnswers(userAnswers)
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, referenceNumberRoute)
         .withFormUrlEncodedBody(("value", validAnswer.toString))
@@ -114,7 +117,7 @@ class LiabilityAmountControllerSpec extends SpecBase with AppWithDefaultMockFixt
       val userAnswers = emptyUserAnswers.setValue(CurrencyPage(index), currency)
       setExistingUserAnswers(userAnswers)
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       val request = FakeRequest(POST, referenceNumberRoute)
         .withFormUrlEncodedBody(("value", zeroAmount.toString))
@@ -173,4 +176,5 @@ class LiabilityAmountControllerSpec extends SpecBase with AppWithDefaultMockFixt
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

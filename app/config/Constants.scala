@@ -41,4 +41,5 @@ object Constants {
     val Article102BGuarantee                   = "J"
     val Article898AGuarantee                   = "R"
   }
+
 }

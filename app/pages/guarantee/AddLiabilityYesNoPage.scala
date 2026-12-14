@@ -43,4 +43,5 @@ case class AddLiabilityYesNoPage(index: Index) extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.AddLiabilityYesNoController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

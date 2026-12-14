@@ -32,36 +32,33 @@ class AddLiabilityYesNoPageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when NO selected" - {
-        "must clean up" in {
-          forAll(arbitrary[CurrencyCode], arbitrary[BigDecimal]) {
-            (currencyCode, amount) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(CurrencyPage(index), currencyCode)
-                .setValue(LiabilityAmountPage(index), amount)
+        "must clean up" in
+          forAll(arbitrary[CurrencyCode], arbitrary[BigDecimal]) { (currencyCode, amount) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(CurrencyPage(index), currencyCode)
+              .setValue(LiabilityAmountPage(index), amount)
 
-              val result = userAnswers.setValue(AddLiabilityYesNoPage(index), false)
+            val result = userAnswers.setValue(AddLiabilityYesNoPage(index), false)
 
-              result.get(LiabilityAmountPage(index)) mustNot be(defined)
-              result.get(CurrencyPage(index)) mustNot be(defined)
+            result.get(LiabilityAmountPage(index)) mustNot be(defined)
+            result.get(CurrencyPage(index)) mustNot be(defined)
           }
-        }
       }
 
       "when YES selected" - {
-        "must not clean up" in {
-          forAll(arbitrary[CurrencyCode], arbitrary[BigDecimal]) {
-            (currencyCode, amount) =>
-              val userAnswers = emptyUserAnswers
-                .setValue(CurrencyPage(index), currencyCode)
-                .setValue(LiabilityAmountPage(index), amount)
+        "must not clean up" in
+          forAll(arbitrary[CurrencyCode], arbitrary[BigDecimal]) { (currencyCode, amount) =>
+            val userAnswers = emptyUserAnswers
+              .setValue(CurrencyPage(index), currencyCode)
+              .setValue(LiabilityAmountPage(index), amount)
 
-              val result = userAnswers.setValue(AddLiabilityYesNoPage(index), true)
+            val result = userAnswers.setValue(AddLiabilityYesNoPage(index), true)
 
-              result.get(LiabilityAmountPage(index)) must be(defined)
-              result.get(CurrencyPage(index)) must be(defined)
+            result.get(LiabilityAmountPage(index)) must be(defined)
+            result.get(CurrencyPage(index)) must be(defined)
           }
-        }
       }
     }
   }
+
 }

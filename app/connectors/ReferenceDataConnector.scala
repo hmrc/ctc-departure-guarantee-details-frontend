@@ -34,13 +34,17 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpClientV2) extends Logging {
 
-  private def get[T](url: URL)(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Responses[T]] =
+  private def get[T](
+      url: URL
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Responses[T]] =
     http
       .get(url)
       .setHeader(HeaderNames.Accept -> "application/vnd.hmrc.2.0+json")
       .execute[Responses[T]]
 
-  private def getOne[T](url: URL)(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Response[T]] =
+  private def getOne[T](
+      url: URL
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier, reads: HttpReads[Responses[T]]): Future[Response[T]] =
     get[T](url).map(_.map(_.head))
 
   def getCurrencyCodes()(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Responses[CurrencyCode]] = {
@@ -55,7 +59,9 @@ class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpCli
     get[GuaranteeType](url)
   }
 
-  def getGuaranteeType(code: String)(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Response[GuaranteeType]] = {
+  def getGuaranteeType(
+      code: String
+  )(implicit ec: ExecutionContext, hc: HeaderCarrier): Future[Response[GuaranteeType]] = {
     implicit val reads: Reads[GuaranteeType] = GuaranteeType.reads
     val queryParameters                      = GuaranteeType.queryParams(code)
     val url                                  = url"${config.referenceDataUrl}/lists/GuaranteeType?$queryParameters"
@@ -79,6 +85,7 @@ class ReferenceDataConnector @Inject() (config: FrontendAppConfig, http: HttpCli
           logger.warn(s"[ReferenceDataConnector][responseHandlerGeneric] Reference data call returned $e")
           Left(new Exception(s"[ReferenceDataConnector][responseHandlerGeneric] $e - ${response.body}"))
       }
+
 }
 
 object ReferenceDataConnector {
@@ -86,5 +93,7 @@ object ReferenceDataConnector {
   type Responses[T] = Either[Exception, NonEmptySet[T]]
   type Response[T]  = Either[Exception, T]
 
-  class NoReferenceDataFoundException(url: String) extends Exception(s"The reference data call was successful but the response body is empty: $url")
+  class NoReferenceDataFoundException(url: String)
+      extends Exception(s"The reference data call was successful but the response body is empty: $url")
+
 }

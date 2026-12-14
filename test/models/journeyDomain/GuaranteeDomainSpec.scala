@@ -423,4 +423,5 @@ class GuaranteeDomainSpec extends SpecBase with Generators {
       }
     }
   }
+
 }

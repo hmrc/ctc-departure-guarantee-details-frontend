@@ -110,4 +110,5 @@ class CheckYourAnswersControllerSpec extends SpecBase with AppWithDefaultMockFix
       }
     }
   }
+
 }

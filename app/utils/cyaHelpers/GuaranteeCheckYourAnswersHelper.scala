@@ -25,8 +25,10 @@ import pages.guarantee._
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.Aliases.SummaryListRow
 
-class GuaranteeCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode, index: Index)(implicit messages: Messages, config: FrontendAppConfig)
-    extends AnswersHelper(userAnswers, mode) {
+class GuaranteeCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode, index: Index)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
+) extends AnswersHelper(userAnswers, mode) {
 
   def guaranteeType: Option[SummaryListRow] = getAnswerAndBuildRowWithDynamicLink[GuaranteeType](
     page = GuaranteeTypePage(index),
@@ -54,14 +56,13 @@ class GuaranteeCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode, inde
       case Some(CashDepositGuarantee)               => Some("option3")
       case Some(NotRequiredByPublicBodiesGuarantee) => Some("option8")
       case _                                        => None
-    }).flatMap {
-      key =>
-        getAnswerAndBuildRow[String](
-          page = OtherReferencePage(index),
-          formatAnswer = formatAsText,
-          prefix = s"guarantee.otherReference.$key",
-          id = Some("change-other-reference")
-        )
+    }).flatMap { key =>
+      getAnswerAndBuildRow[String](
+        page = OtherReferencePage(index),
+        formatAnswer = formatAsText,
+        prefix = s"guarantee.otherReference.$key",
+        id = Some("change-other-reference")
+      )
     }
 
   def accessCode: Option[SummaryListRow] = getAnswerAndBuildRow[String](
@@ -86,14 +87,13 @@ class GuaranteeCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode, inde
   )
 
   def liabilityAmount: Option[SummaryListRow] =
-    userAnswers.get(CurrencyPage(index)).flatMap {
-      currencyCode =>
-        getAnswerAndBuildRow[BigDecimal](
-          page = LiabilityAmountPage(index),
-          formatAnswer = formatAsCurrency(_, currencyCode),
-          prefix = "guarantee.liabilityAmount",
-          id = Some("change-liability-amount")
-        )
+    userAnswers.get(CurrencyPage(index)).flatMap { currencyCode =>
+      getAnswerAndBuildRow[BigDecimal](
+        page = LiabilityAmountPage(index),
+        formatAnswer = formatAsCurrency(_, currencyCode),
+        prefix = "guarantee.liabilityAmount",
+        id = Some("change-liability-amount")
+      )
     }
 
 }

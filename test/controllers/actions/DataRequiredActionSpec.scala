@@ -58,7 +58,9 @@ class DataRequiredActionSpec extends SpecBase with ScalaCheckPropertyChecks with
         val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, NoAnswers)).map(_.left.value)
 
         status(result) mustEqual 303
-        redirectLocation(result).value mustEqual "http://localhost:10120/manage-transit-movements/departures/this-service-has-been-reset/lrn"
+        redirectLocation(
+          result
+        ).value mustEqual "http://localhost:10120/manage-transit-movements/departures/this-service-has-been-reset/lrn"
       }
     }
 
@@ -70,31 +72,32 @@ class DataRequiredActionSpec extends SpecBase with ScalaCheckPropertyChecks with
 
           val harness = new Harness(lrn)
 
-          val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Answers(userAnswers))).map(_.left.value)
+          val result =
+            harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Answers(userAnswers))).map(_.left.value)
 
           status(result) mustEqual 303
-          redirectLocation(result).value mustEqual "http://localhost:10120/manage-transit-movements/departures/this-service-has-been-reset/lrn"
+          redirectLocation(
+            result
+          ).value mustEqual "http://localhost:10120/manage-transit-movements/departures/this-service-has-been-reset/lrn"
         }
       }
 
       "and answers have not previously been submitted" - {
-        "must return Right with DataRequest" in {
-          forAll(arbitrary[SubmissionState].retryUntil(_ != SubmissionState.Submitted)) {
-            submissionStatus =>
-              val userAnswers = UserAnswers(lrn = lrn, eoriNumber = eoriNumber, status = submissionStatus)
+        "must return Right with DataRequest" in
+          forAll(arbitrary[SubmissionState].retryUntil(_ != SubmissionState.Submitted)) { submissionStatus =>
+            val userAnswers = UserAnswers(lrn = lrn, eoriNumber = eoriNumber, status = submissionStatus)
 
-              val harness = new Harness(lrn)
+            val harness = new Harness(lrn)
 
-              val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Answers(userAnswers)))
+            val result = harness.callRefine(OptionalDataRequest(fakeRequest, eoriNumber, Answers(userAnswers)))
 
-              whenReady[Either[Result, DataRequest[?]], Assertion](result) {
-                result =>
-                  result.value.userAnswers mustEqual userAnswers
-                  result.value.eoriNumber mustEqual eoriNumber
-              }
+            whenReady[Either[Result, DataRequest[?]], Assertion](result) { result =>
+              result.value.userAnswers mustEqual userAnswers
+              result.value.eoriNumber mustEqual eoriNumber
+            }
           }
-        }
       }
     }
   }
+
 }

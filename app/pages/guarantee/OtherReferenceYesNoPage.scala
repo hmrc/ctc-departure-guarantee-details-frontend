@@ -43,4 +43,5 @@ case class OtherReferenceYesNoPage(index: Index) extends QuestionPage[Boolean] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.OtherReferenceYesNoController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

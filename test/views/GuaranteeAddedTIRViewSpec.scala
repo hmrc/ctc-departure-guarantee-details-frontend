@@ -27,19 +27,26 @@ class GuaranteeAddedTIRViewSpec extends ViewBehaviours {
 
   override val prefix: String = "guaranteeAddedTIR"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Guarantee details")
+  behave.like(pageWithSectionCaption("Guarantee details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "We’ve added the following guarantee to your declaration:")
-  behave like pageWithInsetText("(B) Guarantee for goods dispatched under TIR procedure")
-  behave like pageWithContent("p", "This guarantee is required for all TIR declarations (goods moving under the cover of TIR carnet).")
-  behave like pageWithContent("p", "You don’t need to do anything here – this is just for your reference.")
+  behave.like(pageWithContent("p", "We’ve added the following guarantee to your declaration:"))
+  behave.like(pageWithInsetText("(B) Guarantee for goods dispatched under TIR procedure"))
 
-  behave like pageWithSubmitButton("Continue")
+  behave.like(
+    pageWithContent(
+      "p",
+      "This guarantee is required for all TIR declarations (goods moving under the cover of TIR carnet)."
+    )
+  )
+
+  behave.like(pageWithContent("p", "You don’t need to do anything here – this is just for your reference."))
+
+  behave.like(pageWithSubmitButton("Continue"))
 
 }

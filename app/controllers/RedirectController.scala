@@ -25,16 +25,15 @@ import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 
 class RedirectController @Inject() (
-  override val messagesApi: MessagesApi,
-  navigatorProvider: GuaranteeDetailsNavigatorProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents
+    override val messagesApi: MessagesApi,
+    navigatorProvider: GuaranteeDetailsNavigatorProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def redirect(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) {
-    implicit request =>
-      Redirect(navigatorProvider.apply(NormalMode).nextPage(request.userAnswers))
+  def redirect(lrn: LocalReferenceNumber): Action[AnyContent] = actions.requireData(lrn) { implicit request =>
+    Redirect(navigatorProvider.apply(NormalMode).nextPage(request.userAnswers))
   }
 
 }

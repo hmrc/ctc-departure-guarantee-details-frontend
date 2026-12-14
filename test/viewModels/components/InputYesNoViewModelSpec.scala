@@ -39,4 +39,5 @@ class InputYesNoViewModelSpec extends SpecBase with Generators with ScalaCheckPr
       resultWithoutHtml shouldBe expectedResult
     }
   }
+
 }

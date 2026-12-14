@@ -32,4 +32,5 @@ class MoneyFormProvider @Inject() extends Mappings {
         invalidValueKey = s"$prefix.error.invalidValue"
       )
     )
+
 }

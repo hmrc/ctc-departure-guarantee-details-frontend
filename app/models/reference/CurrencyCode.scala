@@ -19,7 +19,7 @@ package models.reference
 import cats.Order
 import models.Selectable
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 import java.util.Currency
 import scala.util.Try
@@ -36,10 +36,7 @@ case class CurrencyCode(currency: String, description: String) extends Selectabl
 object CurrencyCode {
 
   val reads: Reads[CurrencyCode] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(CurrencyCode.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(CurrencyCode.apply)
 
   implicit val format: Format[CurrencyCode] = Json.format[CurrencyCode]
 
