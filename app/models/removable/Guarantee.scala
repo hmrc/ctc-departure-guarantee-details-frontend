@@ -21,26 +21,31 @@ import models.{Index, UserAnswers}
 import play.api.libs.functional.syntax._
 import play.api.libs.json.Reads
 
-case class Guarantee(`type`: GuaranteeType, guaranteeReferenceNumber: Option[String], otherReferenceNumber: Option[String]) {
+case class Guarantee(
+    `type`: GuaranteeType,
+    guaranteeReferenceNumber: Option[String],
+    otherReferenceNumber: Option[String]
+) {
 
   def forRemoveDisplay: Seq[String] = (guaranteeReferenceNumber, otherReferenceNumber) match {
     case (Some(a), None) => Seq(s"${`type`.toString}", a)
     case (None, Some(b)) => Seq(s"${`type`.toString}", b)
     case _               => Seq(`type`.toString)
   }
+
 }
 
 object Guarantee {
 
   def apply(userAnswers: UserAnswers, index: Index): Option[Guarantee] = {
     import pages.guarantee.{GuaranteeTypePage, OtherReferencePage, ReferenceNumberPage}
-    implicit val reads: Reads[Guarantee] = (
-      GuaranteeTypePage(index).path.read[GuaranteeType] and
-        ReferenceNumberPage(index).path.readNullable[String] and
-        OtherReferencePage(index).path.readNullable[String]
-    ).apply {
-      (guaranteeType, guaranteeRefNum, otherRefNum) => Guarantee(guaranteeType, guaranteeRefNum, otherRefNum)
-    }
+    implicit val reads: Reads[Guarantee] =
+      GuaranteeTypePage(index).path
+        .read[GuaranteeType]
+        .and(ReferenceNumberPage(index).path.readNullable[String])
+        .and(OtherReferencePage(index).path.readNullable[String])
+        .apply((guaranteeType, guaranteeRefNum, otherRefNum) => Guarantee(guaranteeType, guaranteeRefNum, otherRefNum))
     userAnswers.data.asOpt[Guarantee]
   }
+
 }

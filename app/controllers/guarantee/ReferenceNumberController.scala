@@ -32,13 +32,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ReferenceNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  navigatorProvider: GuaranteeNavigatorProvider,
-  formProvider: GuaranteeReferenceNumberFormProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: ReferenceNumberView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    navigatorProvider: GuaranteeNavigatorProvider,
+    formProvider: GuaranteeReferenceNumberFormProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: ReferenceNumberView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -54,16 +54,21 @@ class ReferenceNumberController @Inject() (
       Ok(view(preparedForm, lrn, mode, index))
   }
 
-  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] = actions.requireData(lrn).async {
-    implicit request =>
+  def onSubmit(lrn: LocalReferenceNumber, mode: Mode, index: Index): Action[AnyContent] =
+    actions.requireData(lrn).async { implicit request =>
       form
         .bindFromRequest()
         .fold(
           formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, mode, index))),
           value => {
             val navigator: UserAnswersNavigator = navigatorProvider(mode, index)
-            ReferenceNumberPage(index).writeToUserAnswers(value).updateTask().writeToSession(sessionRepository).navigateWith(navigator)
+            ReferenceNumberPage(index)
+              .writeToUserAnswers(value)
+              .updateTask()
+              .writeToSession(sessionRepository)
+              .navigateWith(navigator)
           }
         )
-  }
+    }
+
 }

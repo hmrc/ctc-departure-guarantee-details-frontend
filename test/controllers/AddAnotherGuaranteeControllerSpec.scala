@@ -34,7 +34,11 @@ import viewModels.AddAnotherGuaranteeViewModel.AddAnotherGuaranteeViewModelProvi
 import viewModels.{AddAnotherGuaranteeViewModel, ListItem}
 import views.html.AddAnotherGuaranteeView
 
-class AddAnotherGuaranteeControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class AddAnotherGuaranteeControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider = new AddAnotherFormProvider()
 
@@ -184,7 +188,9 @@ class AddAnotherGuaranteeControllerSpec extends SpecBase with AppWithDefaultMock
           status(result) mustEqual SEE_OTHER
 
           redirectLocation(result).value mustEqual
-            controllers.guarantee.routes.GuaranteeTypeController.onPageLoad(lrn, NormalMode, Index(listItems.length)).url
+            controllers.guarantee.routes.GuaranteeTypeController
+              .onPageLoad(lrn, NormalMode, Index(listItems.length))
+              .url
         }
       }
 
@@ -275,4 +281,5 @@ class AddAnotherGuaranteeControllerSpec extends SpecBase with AppWithDefaultMock
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

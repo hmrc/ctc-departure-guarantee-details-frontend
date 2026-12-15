@@ -90,10 +90,9 @@ trait ViewModelGenerators {
   }
 
   implicit lazy val arbitrarySections: Arbitrary[List[Section]] = Arbitrary {
-    listWithMaxLength[Section]().retryUntil {
-      sections =>
-        val sectionTitles = sections.map(_.sectionTitle)
-        sectionTitles.distinct.size == sectionTitles.size
+    listWithMaxLength[Section]().retryUntil { sections =>
+      val sectionTitles = sections.map(_.sectionTitle)
+      sectionTitles.distinct.size == sectionTitles.size
     }
   }
 
@@ -156,9 +155,7 @@ trait ViewModelGenerators {
     for {
       radioItems   <- listWithMaxLength[RadioItem]()
       checkedIndex <- Gen.choose(0, radioItems.length - 1)
-    } yield radioItems.zipWithIndex.map {
-      case (radioItem, index) => radioItem.copy(checked = index == checkedIndex)
-    }
+    } yield radioItems.zipWithIndex.map { case (radioItem, index) => radioItem.copy(checked = index == checkedIndex) }
   }
 
   implicit lazy val arbitraryListItem: Arbitrary[ListItem] = Arbitrary {
@@ -175,4 +172,5 @@ trait ViewModelGenerators {
       onSubmitCall <- arbitrary[Call]
     } yield AddAnotherGuaranteeViewModel(listItems, onSubmitCall)
   }
+
 }

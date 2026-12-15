@@ -39,4 +39,5 @@ class SummaryListRowHelperSpec extends SpecBase with AppWithDefaultMockFixtures 
       result.value mustEqual "1234.56 Invalid"
     }
   }
+
 }

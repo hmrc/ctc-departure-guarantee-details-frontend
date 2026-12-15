@@ -35,7 +35,7 @@ class GuaranteeTypePageSpec extends PageBehaviours {
 
     "cleanup" - {
       "when value has changed" - {
-        "must clean up" in {
+        "must clean up" in
           forAll(arbitrary[GuaranteeType], arbitrary[String], arbitrary[BigDecimal], arbitrary[CurrencyCode]) {
             (guaranteeType, str, amount, currencyCode) =>
               val preChange = emptyUserAnswers
@@ -48,24 +48,22 @@ class GuaranteeTypePageSpec extends PageBehaviours {
                 .setValue(OtherReferenceYesNoPage(index), true)
                 .setValue(OtherReferencePage(index), str)
 
-              forAll(arbitrary[GuaranteeType].suchThat(_ != guaranteeType)) {
-                changedGuaranteeType =>
-                  val postChange = preChange.setValue(GuaranteeTypePage(index), changedGuaranteeType)
+              forAll(arbitrary[GuaranteeType].suchThat(_ != guaranteeType)) { changedGuaranteeType =>
+                val postChange = preChange.setValue(GuaranteeTypePage(index), changedGuaranteeType)
 
-                  postChange.get(ReferenceNumberPage(index)) mustNot be(defined)
-                  postChange.get(AccessCodePage(index)) mustNot be(defined)
-                  postChange.get(AddLiabilityYesNoPage(index)) mustNot be(defined)
-                  postChange.get(CurrencyPage(index)) mustNot be(defined)
-                  postChange.get(LiabilityAmountPage(index)) mustNot be(defined)
-                  postChange.get(OtherReferenceYesNoPage(index)) mustNot be(defined)
-                  postChange.get(OtherReferencePage(index)) mustNot be(defined)
+                postChange.get(ReferenceNumberPage(index)) mustNot be(defined)
+                postChange.get(AccessCodePage(index)) mustNot be(defined)
+                postChange.get(AddLiabilityYesNoPage(index)) mustNot be(defined)
+                postChange.get(CurrencyPage(index)) mustNot be(defined)
+                postChange.get(LiabilityAmountPage(index)) mustNot be(defined)
+                postChange.get(OtherReferenceYesNoPage(index)) mustNot be(defined)
+                postChange.get(OtherReferencePage(index)) mustNot be(defined)
               }
           }
-        }
       }
 
       "when value has not changed" - {
-        "must not clean up" in {
+        "must not clean up" in
           forAll(arbitrary[GuaranteeType], arbitrary[String], arbitrary[BigDecimal], arbitrary[CurrencyCode]) {
             (guaranteeType, str, amount, currencyCode) =>
               val preChange = emptyUserAnswers
@@ -88,32 +86,29 @@ class GuaranteeTypePageSpec extends PageBehaviours {
               postChange.get(OtherReferenceYesNoPage(index)) must be(defined)
               postChange.get(OtherReferencePage(index)) must be(defined)
           }
-        }
       }
     }
 
     "route" - {
       "when TIR declaration type" - {
-        "must point to GuaranteeAddedTIRController" in {
-          forAll(arbitrary[Index], arbitrary[Mode]) {
-            (index, mode) =>
-              val userAnswers = emptyUserAnswers.setValue(DeclarationTypePage, TIR)
-              GuaranteeTypePage(index).route(userAnswers, mode).get.url mustEqual
-                controllers.routes.GuaranteeAddedTIRController.onPageLoad(userAnswers.lrn).url
+        "must point to GuaranteeAddedTIRController" in
+          forAll(arbitrary[Index], arbitrary[Mode]) { (index, mode) =>
+            val userAnswers = emptyUserAnswers.setValue(DeclarationTypePage, TIR)
+            GuaranteeTypePage(index).route(userAnswers, mode).get.url mustEqual
+              controllers.routes.GuaranteeAddedTIRController.onPageLoad(userAnswers.lrn).url
           }
-        }
       }
 
       "when non-TIR declaration type" - {
-        "must point to GuaranteeTypeController" in {
+        "must point to GuaranteeTypeController" in
           forAll(arbitrary[String](arbitraryNonTIRDeclarationType), arbitrary[Index], arbitrary[Mode]) {
             (declarationType, index, mode) =>
               val userAnswers = emptyUserAnswers.setValue(DeclarationTypePage, declarationType)
               GuaranteeTypePage(index).route(userAnswers, mode).get.url mustEqual
                 controllers.guarantee.routes.GuaranteeTypeController.onPageLoad(userAnswers.lrn, mode, index).url
           }
-        }
       }
     }
   }
+
 }

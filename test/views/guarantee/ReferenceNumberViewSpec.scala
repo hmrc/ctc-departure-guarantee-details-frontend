@@ -34,21 +34,25 @@ class ReferenceNumberViewSpec extends InputTextViewBehaviours[String] {
   override def applyView(form: Form[String]): HtmlFormat.Appendable =
     injector.instanceOf[ReferenceNumberView].apply(form, lrn, NormalMode, index)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Guarantee details")
+  behave.like(pageWithSectionCaption("Guarantee details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is issued by Customs and is used to identify the guarantee.")
+  behave.like(pageWithContent("p", "This is issued by Customs and is used to identify the guarantee."))
 
-  behave like pageWithHint("It can be up to 24 characters long and include both letters and numbers. For example, 01GB1234567890120A123456.")
+  behave.like(
+    pageWithHint(
+      "It can be up to 24 characters long and include both letters and numbers. For example, 01GB1234567890120A123456."
+    )
+  )
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

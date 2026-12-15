@@ -19,7 +19,7 @@ package models.reference
 import cats.Order
 import models.{DynamicEnumerableType, Radioable}
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Format, Json, Reads}
+import play.api.libs.json.{Format, Json, Reads, __}
 
 case class GuaranteeType(code: String, description: String) extends Radioable[GuaranteeType] {
   override def toString: String = s"($code) $description"
@@ -30,10 +30,7 @@ case class GuaranteeType(code: String, description: String) extends Radioable[Gu
 object GuaranteeType extends DynamicEnumerableType[GuaranteeType] {
 
   val reads: Reads[GuaranteeType] =
-    (
-      (__ \ "key").read[String] and
-        (__ \ "value").read[String]
-    )(GuaranteeType.apply)
+    (__ \ "key").read[String].and((__ \ "value").read[String])(GuaranteeType.apply)
 
   implicit val format: Format[GuaranteeType] = Json.format[GuaranteeType]
 

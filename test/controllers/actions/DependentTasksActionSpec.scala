@@ -29,7 +29,11 @@ import play.api.test.Helpers.*
 import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 
-class DependentTasksActionSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class DependentTasksActionSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val dependentTasks = frontendAppConfig.dependentTasks
 
@@ -63,18 +67,16 @@ class DependentTasksActionSpec extends SpecBase with AppWithDefaultMockFixtures 
     }
 
     "return to task list" - {
-      "when all dependent sections are incomplete" in {
-        forAll(arbitrary[TaskStatus](arbitraryIncompleteTaskStatus)) {
-          taskStatus =>
-            val tasks       = Map(dependentTasks.map(_ -> taskStatus)*)
-            val userAnswers = emptyUserAnswers.copy(tasks = tasks)
-            val result      = harness(userAnswers)
-            status(result) mustEqual SEE_OTHER
-            redirectLocation(result).value mustEqual frontendAppConfig.taskListUrl(userAnswers.lrn)
+      "when all dependent sections are incomplete" in
+        forAll(arbitrary[TaskStatus](arbitraryIncompleteTaskStatus)) { taskStatus =>
+          val tasks       = Map(dependentTasks.map(_ -> taskStatus)*)
+          val userAnswers = emptyUserAnswers.copy(tasks = tasks)
+          val result      = harness(userAnswers)
+          status(result) mustEqual SEE_OTHER
+          redirectLocation(result).value mustEqual frontendAppConfig.taskListUrl(userAnswers.lrn)
         }
-      }
 
-      "when one dependent section is incomplete" in {
+      "when one dependent section is incomplete" in
         forAll(Gen.oneOf(dependentTasks), arbitrary[TaskStatus](arbitraryIncompleteTaskStatus)) {
           (dependentTask, taskStatus) =>
             val tasks = Map(dependentTasks.map(_ -> TaskStatus.Completed)*)
@@ -84,7 +86,7 @@ class DependentTasksActionSpec extends SpecBase with AppWithDefaultMockFixtures 
             status(result) mustEqual SEE_OTHER
             redirectLocation(result).value mustEqual frontendAppConfig.taskListUrl(userAnswers.lrn)
         }
-      }
     }
   }
+
 }

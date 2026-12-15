@@ -28,4 +28,5 @@ class LiabilityAmountPageSpec extends PageBehaviours {
 
     beRemovable[BigDecimal](LiabilityAmountPage(index))
   }
+
 }

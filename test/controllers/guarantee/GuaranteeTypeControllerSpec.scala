@@ -40,10 +40,10 @@ class GuaranteeTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
   private val gts = arbitrary[Seq[GuaranteeType]].sample.value
   private val gt1 = gts.head
 
-  private val formProvider                                     = new EnumerableFormProvider()
-  private val form                                             = formProvider[GuaranteeType]("guarantee.guaranteeType", gts)
-  private val mode                                             = NormalMode
-  private lazy val guaranteeTypeRoute                          = routes.GuaranteeTypeController.onPageLoad(lrn, mode, index).url
+  private val formProvider            = new EnumerableFormProvider()
+  private val form                    = formProvider[GuaranteeType]("guarantee.guaranteeType", gts)
+  private val mode                    = NormalMode
+  private lazy val guaranteeTypeRoute = routes.GuaranteeTypeController.onPageLoad(lrn, mode, index).url
   private val mockGuaranteeTypesService: GuaranteeTypesService = mock[GuaranteeTypesService]
 
   override def guiceApplicationBuilder(): GuiceApplicationBuilder =
@@ -97,7 +97,7 @@ class GuaranteeTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
 
     "must redirect to the next page when valid data is submitted" in {
 
-      when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+      when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
       setExistingUserAnswers(emptyUserAnswers)
 
@@ -153,4 +153,5 @@ class GuaranteeTypeControllerSpec extends SpecBase with AppWithDefaultMockFixtur
       redirectLocation(result).value mustEqual frontendAppConfig.sessionExpiredUrl(lrn)
     }
   }
+
 }

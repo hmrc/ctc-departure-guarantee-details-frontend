@@ -31,4 +31,5 @@ case class ReaderSuccess[A](value: A, pages: Seq[Page]) {
 
   def toUserAnswersReader: UserAnswersReader[A] =
     UserAnswersReader.success(value).apply(pages)
+
 }

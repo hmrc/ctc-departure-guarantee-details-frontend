@@ -24,10 +24,10 @@ trait CurrencyInputViewBehaviours extends InputTextViewBehaviours[BigDecimal] {
 
   def pageWithCurrencyInput(): Unit = {
 
-    behave like pageWithInputText(Some(InputSize.Width10))
+    behave.like(pageWithInputText(Some(InputSize.Width10)))
 
-    "must have correct prefix" in {
+    "must have correct prefix" in
       assert(getElementByClass(doc, "govuk-input__prefix").text() == currencySymbol)
-    }
   }
+
 }

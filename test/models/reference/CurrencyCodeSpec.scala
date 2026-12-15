@@ -27,68 +27,57 @@ class CurrencyCodeSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "CurrencyCode" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (currency, description) =>
-          val currencyCode = CurrencyCode(currency, description)
-          Json.toJson(currencyCode) mustEqual Json.parse(s"""
-            |{
-            |  "currency": "$currency",
-            |  "description": "$description"
-            |}
-            |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (currency, description) =>
+        val currencyCode = CurrencyCode(currency, description)
+        Json.toJson(currencyCode) mustEqual Json.parse(s"""
+                                                          |{
+                                                          |  "currency": "$currency",
+                                                          |  "description": "$description"
+                                                          |}
+                                                          |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from reference data" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val currencyCode               = CurrencyCode(code, description)
-            val reads: Reads[CurrencyCode] = CurrencyCode.reads
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$code",
-                     |  "value": "$description"
-                     |}
-                     |""".stripMargin)
-              .as[CurrencyCode](reads) mustEqual currencyCode
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val currencyCode               = CurrencyCode(code, description)
+          val reads: Reads[CurrencyCode] = CurrencyCode.reads
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[CurrencyCode](reads) mustEqual currencyCode
         }
 
-      }
-
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (currency, description) =>
-            val currencyCode = CurrencyCode(currency, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "currency": "$currency",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[CurrencyCode] mustEqual currencyCode
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (currency, description) =>
+          val currencyCode = CurrencyCode(currency, description)
+          Json
+            .parse(s"""
+                      |{
+                      |  "currency": "$currency",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[CurrencyCode] mustEqual currencyCode
         }
-      }
     }
 
-    "must convert to select item" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) {
-        (currency, description, selected) =>
-          val currencyCode = CurrencyCode(currency, description)
-          currencyCode.toSelectItem(selected) mustEqual SelectItem(Some(currency), s"$currency - $description", selected)
+    "must convert to select item" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr, arbitrary[Boolean]) { (currency, description, selected) =>
+        val currencyCode = CurrencyCode(currency, description)
+        currencyCode.toSelectItem(selected) mustEqual SelectItem(Some(currency), s"$currency - $description", selected)
       }
-    }
 
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (currency, description) =>
-          val currencyCode = CurrencyCode(currency, description)
-          currencyCode.toString mustEqual s"$currency - $description"
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (currency, description) =>
+        val currencyCode = CurrencyCode(currency, description)
+        currencyCode.toString mustEqual s"$currency - $description"
       }
-    }
 
     "must convert currency code to a symbol" - {
       "when EUR must return €" in {

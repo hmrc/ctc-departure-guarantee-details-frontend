@@ -45,11 +45,13 @@ package object journeyDomain {
       val fn: UserAnswers => EitherType[ReaderSuccess[A]] = _ => Left(ReaderError(page, pages.append(page), message))
       apply(fn)
     }
+
   }
 
   implicit class GettableAsReaderOps[A](a: Gettable[A]) {
 
-    /** Returns a reader for [[Gettable]], which will succeed with an [[A]] if the value is defined and will fail if it is not defined
+    /** Returns a reader for [[Gettable]], which will succeed with an [[A]] if the value is defined and will fail if it
+      * is not defined
       */
 
     def reader(implicit reads: Reads[A]): Read[A] = reader(None)
@@ -76,6 +78,7 @@ package object journeyDomain {
       val fn: UserAnswers => EitherType[ReaderSuccess[Option[A]]] = ua => Right(ReaderSuccess(ua.get(a), pages))
       UserAnswersReader(fn)
     }
+
   }
 
   implicit class JsArrayGettableAsReaderOps(jsArray: Gettable[JsArray]) {
@@ -90,17 +93,21 @@ package object journeyDomain {
     def fieldReader[T](page: Index => Gettable[T])(implicit rds: Reads[T]): Read[Seq[T]] = pages => {
       val fn: UserAnswers => EitherType[ReaderSuccess[Seq[T]]] = ua =>
         Right {
-          ua.get(jsArray).getOrElse(JsArray()).value.indices.foldLeft[ReaderSuccess[Seq[T]]](ReaderSuccess(Nil, pages)) {
-            case (ReaderSuccess(ts, pages), i) =>
+          ua.get(jsArray)
+            .getOrElse(JsArray())
+            .value
+            .indices
+            .foldLeft[ReaderSuccess[Seq[T]]](ReaderSuccess(Nil, pages)) { case (ReaderSuccess(ts, pages), i) =>
               val gettable = page(Index(i))
               ua.get(gettable) match {
                 case Some(t) => ReaderSuccess(ts :+ t, pages.append(gettable))
                 case None    => ReaderSuccess(ts, pages.append(gettable))
               }
-          }
+            }
         }
       UserAnswersReader(fn)
     }
+
   }
 
   type Pages   = Seq[Page]
@@ -124,18 +131,15 @@ package object journeyDomain {
         case x: AddAnotherSection                                     => pages :+ x.addAnotherPage
         case x                                                        => pages :+ x
       }
+
   }
 
   implicit class RichRead[A](value: Read[A]) {
 
     def map[T <: JourneyDomainModel](fun: A => T): Read[T] =
-      to {
-        a =>
-          val t = fun(a)
-          pages =>
-            UserAnswersReader.apply {
-              ua => Right(ReaderSuccess(t, pages.append(t.page(ua))))
-            }
+      to { a =>
+        val t = fun(a)
+        pages => UserAnswersReader.apply(ua => Right(ReaderSuccess(t, pages.append(t.page(ua)))))
       }
 
     def to[T](fun: A => Read[T]): Read[T] = pages =>
@@ -151,13 +155,9 @@ package object journeyDomain {
   implicit class RichTuple2[A, B](value: (Read[A], Read[B])) {
 
     def map[T <: JourneyDomainModel](fun: (A, B) => T): Read[T] =
-      to {
-        case (a, b) =>
-          val t = fun(a, b)
-          pages =>
-            UserAnswersReader.apply {
-              ua => Right(ReaderSuccess(t, pages.append(t.page(ua))))
-            }
+      to { case (a, b) =>
+        val t = fun(a, b)
+        pages => UserAnswersReader.apply(ua => Right(ReaderSuccess(t, pages.append(t.page(ua)))))
       }
 
     def to[T](fun: (A, B) => Read[T]): Read[T] = pages =>
@@ -166,18 +166,15 @@ package object journeyDomain {
         b      <- value._2(a.pages)
         reader <- fun(a.value, b.value)(b.pages)
       } yield reader
+
   }
 
   implicit class RichTuple3[A, B, C](value: (Read[A], Read[B], Read[C])) {
 
     def map[T <: JourneyDomainModel](fun: (A, B, C) => T): Read[T] =
-      to {
-        case (a, b, c) =>
-          val t = fun(a, b, c)
-          pages =>
-            UserAnswersReader.apply {
-              ua => Right(ReaderSuccess(t, pages.append(t.page(ua))))
-            }
+      to { case (a, b, c) =>
+        val t = fun(a, b, c)
+        pages => UserAnswersReader.apply(ua => Right(ReaderSuccess(t, pages.append(t.page(ua)))))
       }
 
     def to[T](fun: (A, B, C) => Read[T]): Read[T] = pages =>
@@ -187,5 +184,7 @@ package object journeyDomain {
         c      <- value._3(b.pages)
         reader <- fun(a.value, b.value, c.value)(c.pages)
       } yield reader
+
   }
+
 }

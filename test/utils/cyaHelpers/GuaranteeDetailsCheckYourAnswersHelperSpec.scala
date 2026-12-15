@@ -100,4 +100,5 @@ class GuaranteeDetailsCheckYourAnswersHelperSpec extends SpecBase with AppWithDe
       )
     }
   }
+
 }

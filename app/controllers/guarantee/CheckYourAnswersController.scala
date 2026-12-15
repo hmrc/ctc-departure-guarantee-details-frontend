@@ -29,12 +29,12 @@ import viewModels.GuaranteeViewModel.GuaranteeViewModelProvider
 import views.html.guarantee.CheckYourAnswersView
 
 class CheckYourAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: CheckYourAnswersView,
-  viewModelProvider: GuaranteeViewModelProvider
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: CheckYourAnswersView,
+    viewModelProvider: GuaranteeViewModelProvider
 )(implicit config: FrontendAppConfig)
     extends FrontendBaseController
     with I18nSupport {
@@ -47,11 +47,11 @@ class CheckYourAnswersController @Inject() (
 
   def onSubmit(lrn: LocalReferenceNumber, index: Index): Action[AnyContent] = actions
     .requireData(lrn)
-    .andThen(getMandatoryPage(DeclarationTypePage)) {
-      implicit request =>
-        request.arg match {
-          case TIR => Redirect(config.taskListUrl(lrn))
-          case _   => Redirect(controllers.routes.AddAnotherGuaranteeController.onPageLoad(lrn))
-        }
+    .andThen(getMandatoryPage(DeclarationTypePage)) { implicit request =>
+      request.arg match {
+        case TIR => Redirect(config.taskListUrl(lrn))
+        case _   => Redirect(controllers.routes.AddAnotherGuaranteeController.onPageLoad(lrn))
+      }
     }
+
 }

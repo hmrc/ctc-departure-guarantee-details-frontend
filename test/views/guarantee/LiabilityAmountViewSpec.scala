@@ -33,21 +33,21 @@ class LiabilityAmountViewSpec extends CurrencyInputViewBehaviours {
   override def applyView(form: Form[BigDecimal]): HtmlFormat.Appendable =
     injector.instanceOf[LiabilityAmountView].apply(form, lrn, NormalMode, index, currencySymbol)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(Gen.double.map(BigDecimal(_)))
+  override implicit val arbitraryT: Arbitrary[BigDecimal] = Arbitrary(Gen.double.map(BigDecimal(_)))
 
   override val inputPrefix: Option[String] = Some(currencySymbol)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Guarantee details")
+  behave.like(pageWithSectionCaption("Guarantee details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithHint(s"This can have up to 2 decimal places, for example ${currencySymbol}999.99.")
+  behave.like(pageWithHint(s"This can have up to 2 decimal places, for example ${currencySymbol}999.99."))
 
-  behave like pageWithCurrencyInput()
+  behave.like(pageWithCurrencyInput())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

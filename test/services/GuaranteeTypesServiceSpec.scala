@@ -49,7 +49,8 @@ class GuaranteeTypesServiceSpec extends SpecBase with BeforeAndAfterEach with Ge
   }
 
   "getGuaranteeTypes" - {
-    val guaranteeTypes = NonEmptySet.of(guaranteeTypeR, guaranteeTypeJ, guaranteeTypeB, guaranteeType9, guaranteeType1, guaranteeType0)
+    val guaranteeTypes =
+      NonEmptySet.of(guaranteeTypeR, guaranteeTypeJ, guaranteeTypeB, guaranteeType9, guaranteeType1, guaranteeType0)
 
     "when office of departure is in GB" - {
       "must return filtered and sorted guarantee types" in {
@@ -94,4 +95,5 @@ class GuaranteeTypesServiceSpec extends SpecBase with BeforeAndAfterEach with Ge
       }
     }
   }
+
 }

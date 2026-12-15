@@ -29,17 +29,17 @@ class OtherReferenceYesNoViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "guarantee.otherReferenceYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is a unique number used to identify the guarantee.")
+  behave.like(pageWithContent("p", "This is a unique number used to identify the guarantee."))
 
-  behave like pageWithHint("Adding a reference is optional.")
+  behave.like(pageWithHint("Adding a reference is optional."))
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

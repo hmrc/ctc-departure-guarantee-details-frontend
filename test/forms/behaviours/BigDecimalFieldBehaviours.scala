@@ -24,30 +24,24 @@ trait BigDecimalFieldBehaviours extends FieldBehaviours {
   val maxDecimalPlaces: Int = 2
 
   def bigDecimalField(
-    form: Form[?],
-    fieldName: String,
-    invalidCharactersError: FormError,
-    invalidFormatError: FormError,
-    invalidValueError: FormError
+      form: Form[?],
+      fieldName: String,
+      invalidCharactersError: FormError,
+      invalidFormatError: FormError,
+      invalidValueError: FormError
   ): Unit = {
 
-    "must not bind non-numeric numbers" in {
-
-      forAll(nonNumerics -> "nonNumeric") {
-        nonNumeric =>
-          val result = form.bind(Map(fieldName -> nonNumeric)).apply(fieldName)
-          result.errors mustEqual Seq(invalidCharactersError)
+    "must not bind non-numeric numbers" in
+      forAll(nonNumerics -> "nonNumeric") { nonNumeric =>
+        val result = form.bind(Map(fieldName -> nonNumeric)).apply(fieldName)
+        result.errors mustEqual Seq(invalidCharactersError)
       }
-    }
 
-    "must bind decimals" in {
-
-      forAll(decimals -> "decimal") {
-        decimal =>
-          val result = form.bind(Map(fieldName -> decimal)).apply(fieldName)
-          result.value.value mustEqual decimal
+    "must bind decimals" in
+      forAll(decimals -> "decimal") { decimal =>
+        val result = form.bind(Map(fieldName -> decimal)).apply(fieldName)
+        result.value.value mustEqual decimal
       }
-    }
 
     s"must not bind values greater than or equal to $maxValue" in {
 
@@ -79,4 +73,5 @@ trait BigDecimalFieldBehaviours extends FieldBehaviours {
 
     }
   }
+
 }

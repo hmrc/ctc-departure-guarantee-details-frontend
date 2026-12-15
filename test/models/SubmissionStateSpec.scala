@@ -29,37 +29,21 @@ class SubmissionStateSpec extends AnyFreeSpec with Generators with Matchers with
 
   "submissionState" - {
 
-    "must deserialise" in {
-      forAll(arbitrary[SubmissionState]) {
-        state =>
-          JsString(state.asString).as[SubmissionState] mustEqual state
-      }
-    }
+    "must deserialise" in
+      forAll(arbitrary[SubmissionState])(state => JsString(state.asString).as[SubmissionState] mustEqual state)
 
-    "must serialise" in {
-      forAll(arbitrary[SubmissionState]) {
-        state =>
-          Json.toJson(state) mustEqual JsString(state.asString)
-      }
-    }
+    "must serialise" in
+      forAll(arbitrary[SubmissionState])(state => Json.toJson(state) mustEqual JsString(state.asString))
 
-    "when status is non amendment" in {
+    "when status is non amendment" in
       forAll(
         arbitrary[SubmissionState]
-      ) {
-        state =>
-          state.taskStatus mustEqual TaskStatus.Completed
-      }
-    }
+      )(state => state.taskStatus mustEqual TaskStatus.Completed)
 
-    "when status is amendment" in {
+    "when status is amendment" in
       forAll(
         arbitrary[SubmissionState](arbitraryAmendedmentSubmissionState)
-      ) {
-        state =>
-          state.taskStatus mustEqual TaskStatus.Amended
-      }
-    }
+      )(state => state.taskStatus mustEqual TaskStatus.Amended)
   }
 
 }

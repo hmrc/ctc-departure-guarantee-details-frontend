@@ -28,4 +28,5 @@ class AccessCodePageSpec extends PageBehaviours {
 
     beRemovable[String](AccessCodePage(index))
   }
+
 }

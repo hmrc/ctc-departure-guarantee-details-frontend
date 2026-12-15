@@ -27,59 +27,52 @@ class GuaranteeTypeSpec extends SpecBase with ScalaCheckPropertyChecks with Gene
 
   "GuaranteeType" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
-          val guaranteeType = GuaranteeType(code, description)
-          Json.toJson(guaranteeType) mustEqual Json.parse(s"""
-               |{
-               |  "code": "$code",
-               |  "description": "$description"
-               |}
-               |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val guaranteeType = GuaranteeType(code, description)
+        Json.toJson(guaranteeType) mustEqual Json.parse(s"""
+                                                           |{
+                                                           |  "code": "$code",
+                                                           |  "description": "$description"
+                                                           |}
+                                                           |""".stripMargin)
       }
-    }
 
     "must deserialise" - {
-      "when reading from reference data" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val guaranteeType               = GuaranteeType(code, description)
-            val reads: Reads[GuaranteeType] = GuaranteeType.reads
-            Json
-              .parse(s"""
-                     |{
-                     |  "key": "$code",
-                     |  "value": "$description"
-                     |}
-                     |""".stripMargin)
-              .as[GuaranteeType](reads) mustEqual guaranteeType
+      "when reading from reference data" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+          val guaranteeType               = GuaranteeType(code, description)
+          val reads: Reads[GuaranteeType] = GuaranteeType.reads
+          Json
+            .parse(s"""
+                      |{
+                      |  "key": "$code",
+                      |  "value": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[GuaranteeType](reads) mustEqual guaranteeType
         }
-      }
 
-      "when reading from mongo" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (code, description) =>
-            val guaranteeType = GuaranteeType(code, description)
-            Json
-              .parse(s"""
-                   |{
-                   |  "code": "$code",
-                   |  "description": "$description"
-                   |}
-                   |""".stripMargin)
-              .as[GuaranteeType] mustEqual guaranteeType
-        }
-      }
-    }
-
-    "must format as string" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (code, description) =>
+      "when reading from mongo" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
           val guaranteeType = GuaranteeType(code, description)
-          guaranteeType.toString mustEqual s"($code) $description"
-      }
+          Json
+            .parse(s"""
+                      |{
+                      |  "code": "$code",
+                      |  "description": "$description"
+                      |}
+                      |""".stripMargin)
+            .as[GuaranteeType] mustEqual guaranteeType
+        }
     }
+
+    "must format as string" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (code, description) =>
+        val guaranteeType = GuaranteeType(code, description)
+        guaranteeType.toString mustEqual s"($code) $description"
+      }
 
   }
+
 }

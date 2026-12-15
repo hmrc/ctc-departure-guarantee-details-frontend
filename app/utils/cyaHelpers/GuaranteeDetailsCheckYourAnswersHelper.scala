@@ -24,18 +24,18 @@ import pages.sections.GuaranteeDetailsSection
 import play.api.i18n.Messages
 import viewModels.ListItem
 
-class GuaranteeDetailsCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit
-  messages: Messages,
-  config: FrontendAppConfig
+class GuaranteeDetailsCheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(
+    implicit messages: Messages,
+    config: FrontendAppConfig
 ) extends AnswersHelper(userAnswers, mode) {
 
   def listItems: Seq[Either[ListItem, ListItem]] =
-    buildListItems(GuaranteeDetailsSection) {
-      index =>
-        buildListItem[GuaranteeDomain](
-          nameWhenComplete = x => formatDynamicEnumAsString(x.`type`),
-          nameWhenInProgress = userAnswers.get(GuaranteeTypePage(index)).map(formatDynamicEnumAsString(_)),
-          removeRoute = Some(controllers.guarantee.routes.RemoveGuaranteeYesNoController.onPageLoad(lrn, index))
-        )(GuaranteeDomain.userAnswersReader(index).apply(Nil))
+    buildListItems(GuaranteeDetailsSection) { index =>
+      buildListItem[GuaranteeDomain](
+        nameWhenComplete = x => formatDynamicEnumAsString(x.`type`),
+        nameWhenInProgress = userAnswers.get(GuaranteeTypePage(index)).map(formatDynamicEnumAsString(_)),
+        removeRoute = Some(controllers.guarantee.routes.RemoveGuaranteeYesNoController.onPageLoad(lrn, index))
+      )(GuaranteeDomain.userAnswersReader(index).apply(Nil))
     }
+
 }

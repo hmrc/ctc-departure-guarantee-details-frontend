@@ -21,8 +21,8 @@ import models.reference.CurrencyCode
 import pages.guarantee.{CurrencyPage, LiabilityAmountPage}
 
 case class LiabilityDomain(
-  currencyCode: CurrencyCode,
-  amount: BigDecimal
+    currencyCode: CurrencyCode,
+    amount: BigDecimal
 ) extends JourneyDomainModel
 
 object LiabilityDomain {
@@ -32,4 +32,5 @@ object LiabilityDomain {
       CurrencyPage(index).reader.apply(_),
       LiabilityAmountPage(index).reader.apply(_)
     ).map(LiabilityDomain.apply)
+
 }

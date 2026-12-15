@@ -32,4 +32,5 @@ case class CurrencyPage(index: Index) extends QuestionPage[CurrencyCode] {
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
     Some(routes.CurrencyController.onPageLoad(userAnswers.lrn, mode, index))
+
 }

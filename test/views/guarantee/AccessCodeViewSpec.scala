@@ -39,21 +39,21 @@ class AccessCodeViewSpec extends InputTextViewBehaviours[String] with AppWithDef
   private def applyView(app: Application, form: Form[String]): HtmlFormat.Appendable =
     app.injector.instanceOf[AccessCodeView].apply(form, lrn, NormalMode, index)(fakeRequest, messages)
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithSectionCaption("Guarantee details")
+  behave.like(pageWithSectionCaption("Guarantee details"))
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is set up by the Principal and works just like a bank PIN code.")
+  behave.like(pageWithContent("p", "This is set up by the Principal and works just like a bank PIN code."))
 
-  behave like pageWithInputText(Some(InputSize.Width5))
+  behave.like(pageWithInputText(Some(InputSize.Width5)))
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 
-  behave like pageWithHint("The code will be 4 characters long, like 0000 or X9X9.")
+  behave.like(pageWithHint("The code will be 4 characters long, like 0000 or X9X9."))
 }

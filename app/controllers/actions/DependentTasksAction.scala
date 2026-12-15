@@ -33,9 +33,7 @@ class DependentTasksActionImpl @Inject() (implicit val executionContext: Executi
     val incompleteTasks = config.dependentTasks.filterNot(
       request.userAnswers.tasks
         .get(_)
-        .exists(
-          result => result.isCompleted | result.isUnavailable
-        )
+        .exists(result => result.isCompleted | result.isUnavailable)
     )
     incompleteTasks match {
       case Nil =>
@@ -45,6 +43,7 @@ class DependentTasksActionImpl @Inject() (implicit val executionContext: Executi
         Future.successful(Some(Redirect(config.taskListUrl(request.userAnswers.lrn))))
     }
   }
+
 }
 
 trait DependentTasksAction extends ActionFilter[DataRequest]

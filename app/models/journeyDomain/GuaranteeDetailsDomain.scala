@@ -24,7 +24,7 @@ import pages.sections.{GuaranteeDetailsSection, Section}
 import play.api.mvc.Call
 
 case class GuaranteeDetailsDomain(
-  guarantees: Seq[GuaranteeDomain]
+    guarantees: Seq[GuaranteeDomain]
 ) extends JourneyDomainModel {
 
   override def page(userAnswers: UserAnswers): Option[Section[?]] =
@@ -38,6 +38,7 @@ case class GuaranteeDetailsDomain(
       case Some(value) => value.route(userAnswers, mode)
       case None        => Some(routes.GuaranteeAddedTIRController.onPageLoad(userAnswers.lrn))
     }
+
 }
 
 object GuaranteeDetailsDomain {
@@ -54,4 +55,5 @@ object GuaranteeDetailsDomain {
 
     guaranteesReader.map(GuaranteeDetailsDomain.apply).apply(Nil)
   }
+
 }

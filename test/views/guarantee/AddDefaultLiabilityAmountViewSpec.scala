@@ -29,15 +29,20 @@ class AddDefaultLiabilityAmountViewSpec extends YesNoViewBehaviours {
 
   override val prefix: String = "guarantee.addDefaultLiabilityAmountYesNo"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "The liability amount cannot be 0. If you are not able to calculate the liability, use the default amount of 10,000 euros.")
+  behave.like(
+    pageWithContent(
+      "p",
+      "The liability amount cannot be 0. If you are not able to calculate the liability, use the default amount of 10,000 euros."
+    )
+  )
 
-  behave like pageWithRadioItems()
+  behave.like(pageWithRadioItems())
 
-  behave like pageWithSubmitButton("Save and continue")
+  behave.like(pageWithSubmitButton("Save and continue"))
 }

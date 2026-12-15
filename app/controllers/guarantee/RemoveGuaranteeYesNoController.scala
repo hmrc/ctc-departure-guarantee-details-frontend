@@ -32,12 +32,12 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class RemoveGuaranteeYesNoController @Inject() (
-  override val messagesApi: MessagesApi,
-  val sessionRepository: SessionRepository,
-  actions: Actions,
-  formProvider: YesNoFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: RemoveGuaranteeYesNoView
+    override val messagesApi: MessagesApi,
+    val sessionRepository: SessionRepository,
+    actions: Actions,
+    formProvider: YesNoFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: RemoveGuaranteeYesNoView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
@@ -48,32 +48,32 @@ class RemoveGuaranteeYesNoController @Inject() (
   private val form = formProvider("guarantee.removeGuaranteeYesNo")
 
   def onPageLoad(lrn: LocalReferenceNumber, index: Index): Action[AnyContent] = actions
-    .requireIndex(lrn, GuaranteeSection(index), addAnother(lrn)) {
-      implicit request =>
-        Ok(view(form, lrn, insetText(request.userAnswers, index), index))
+    .requireIndex(lrn, GuaranteeSection(index), addAnother(lrn)) { implicit request =>
+      Ok(view(form, lrn, insetText(request.userAnswers, index), index))
     }
 
   def onSubmit(lrn: LocalReferenceNumber, index: Index): Action[AnyContent] = actions
     .requireIndex(lrn, GuaranteeSection(index), addAnother(lrn))
-    .async {
-      implicit request =>
-        form
-          .bindFromRequest()
-          .fold(
-            formWithErrors => Future.successful(BadRequest(view(formWithErrors, lrn, insetText(request.userAnswers, index), index))),
-            {
-              case true =>
-                GuaranteeSection(index)
-                  .removeFromUserAnswers()
-                  .updateTask()
-                  .writeToSession(sessionRepository)
-                  .navigateTo(addAnother(lrn))
-              case false =>
-                Future.successful(Redirect(addAnother(lrn)))
-            }
-          )
+    .async { implicit request =>
+      form
+        .bindFromRequest()
+        .fold(
+          formWithErrors =>
+            Future.successful(BadRequest(view(formWithErrors, lrn, insetText(request.userAnswers, index), index))),
+          {
+            case true =>
+              GuaranteeSection(index)
+                .removeFromUserAnswers()
+                .updateTask()
+                .writeToSession(sessionRepository)
+                .navigateTo(addAnother(lrn))
+            case false =>
+              Future.successful(Redirect(addAnother(lrn)))
+          }
+        )
     }
 
   private def insetText(userAnswers: UserAnswers, index: Index): Option[Seq[String]] =
     Guarantee(userAnswers, index).map(_.forRemoveDisplay)
+
 }

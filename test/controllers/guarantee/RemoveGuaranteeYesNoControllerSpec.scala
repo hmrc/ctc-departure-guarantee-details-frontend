@@ -36,7 +36,11 @@ import views.html.guarantee.RemoveGuaranteeYesNoView
 
 import scala.concurrent.Future
 
-class RemoveGuaranteeYesNoControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class RemoveGuaranteeYesNoControllerSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   private val formProvider                   = new YesNoFormProvider()
   private val guaranteeType                  = arbitrary[GuaranteeType].sample.value
@@ -47,107 +51,99 @@ class RemoveGuaranteeYesNoControllerSpec extends SpecBase with AppWithDefaultMoc
 
   "RemoveGuaranteeYesNoController" - {
 
-    "must return OK and the correct view for a GET" in {
-      forAll(arbitraryGuaranteeAnswers(emptyUserAnswers, index)) {
-        userAnswers =>
-          val declarationType = arbitrary[String](arbitraryNonTIRDeclarationType).sample.value
-          val updatedUA = userAnswers
-            .setValue(DeclarationTypePage, declarationType)
-            .setValue(GuaranteeTypePage(index), guaranteeType)
-            .setValue(ReferenceNumberPage(index), guaranteeRefNum)
-            .removeValue(OtherReferencePage(index))
+    "must return OK and the correct view for a GET" in
+      forAll(arbitraryGuaranteeAnswers(emptyUserAnswers, index)) { userAnswers =>
+        val declarationType = arbitrary[String](arbitraryNonTIRDeclarationType).sample.value
+        val updatedUA = userAnswers
+          .setValue(DeclarationTypePage, declarationType)
+          .setValue(GuaranteeTypePage(index), guaranteeType)
+          .setValue(ReferenceNumberPage(index), guaranteeRefNum)
+          .removeValue(OtherReferencePage(index))
 
-          setExistingUserAnswers(updatedUA)
+        setExistingUserAnswers(updatedUA)
 
-          val request = FakeRequest(GET, removeGuaranteeYesNoRoute)
-          val result  = route(app, request).value
+        val request = FakeRequest(GET, removeGuaranteeYesNoRoute)
+        val result  = route(app, request).value
 
-          val view = injector.instanceOf[RemoveGuaranteeYesNoView]
+        val view = injector.instanceOf[RemoveGuaranteeYesNoView]
 
-          status(result) mustEqual OK
+        status(result) mustEqual OK
 
-          contentAsString(result) mustEqual
-            view(form, lrn, Some(Seq(s"${guaranteeType.toString}", guaranteeRefNum)), index)(request, messages).toString
+        contentAsString(result) mustEqual
+          view(form, lrn, Some(Seq(s"${guaranteeType.toString}", guaranteeRefNum)), index)(request, messages).toString
       }
-    }
 
     "when yes submitted" - {
       "must redirect to add another guarantee and remove guarantee at specified index" in {
         val declarationType = arbitrary[String](arbitraryNonTIRDeclarationType).sample.value
         val updatedUA       = emptyUserAnswers.setValue(DeclarationTypePage, declarationType)
-        forAll(arbitraryGuaranteeAnswers(updatedUA, index)) {
-          userAnswers =>
-            reset(mockSessionRepository)
-            when(mockSessionRepository.set(any())(any())) `thenReturn` Future.successful(true)
+        forAll(arbitraryGuaranteeAnswers(updatedUA, index)) { userAnswers =>
+          reset(mockSessionRepository)
+          when(mockSessionRepository.set(any())(any())).`thenReturn`(Future.successful(true))
 
-            setExistingUserAnswers(userAnswers)
+          setExistingUserAnswers(userAnswers)
 
-            val request = FakeRequest(POST, removeGuaranteeYesNoRoute)
-              .withFormUrlEncodedBody(("value", "true"))
+          val request = FakeRequest(POST, removeGuaranteeYesNoRoute)
+            .withFormUrlEncodedBody(("value", "true"))
 
-            val result = route(app, request).value
+          val result = route(app, request).value
 
-            status(result) mustEqual SEE_OTHER
+          status(result) mustEqual SEE_OTHER
 
-            redirectLocation(result).value mustEqual
-              controllers.routes.AddAnotherGuaranteeController.onPageLoad(lrn).url
+          redirectLocation(result).value mustEqual
+            controllers.routes.AddAnotherGuaranteeController.onPageLoad(lrn).url
 
-            val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-            verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
-            userAnswersCaptor.getValue.get(GuaranteeSection(index)) mustNot be(defined)
+          val userAnswersCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+          verify(mockSessionRepository).set(userAnswersCaptor.capture())(any())
+          userAnswersCaptor.getValue.get(GuaranteeSection(index)) mustNot be(defined)
         }
       }
     }
 
     "when no submitted" - {
-      "must redirect to add another guarantee and not remove guarantee at specified index" in {
+      "must redirect to add another guarantee and not remove guarantee at specified index" in
+        forAll(arbitraryGuaranteeAnswers(emptyUserAnswers, index)) { userAnswers =>
+          reset(mockSessionRepository)
 
-        forAll(arbitraryGuaranteeAnswers(emptyUserAnswers, index)) {
-          userAnswers =>
-            reset(mockSessionRepository)
+          setExistingUserAnswers(userAnswers)
 
-            setExistingUserAnswers(userAnswers)
-
-            val request = FakeRequest(POST, removeGuaranteeYesNoRoute)
-              .withFormUrlEncodedBody(("value", "false"))
-
-            val result = route(app, request).value
-
-            status(result) mustEqual SEE_OTHER
-
-            redirectLocation(result).value mustEqual
-              controllers.routes.AddAnotherGuaranteeController.onPageLoad(lrn).url
-
-            verify(mockSessionRepository, never()).set(any())(any())
-        }
-      }
-    }
-
-    "must return a Bad Request and errors when invalid data is submitted" in {
-      forAll(arbitraryGuaranteeAnswers(emptyUserAnswers, index)) {
-        userAnswers =>
-          val declarationType = arbitrary[String](arbitraryNonTIRDeclarationType).sample.value
-          val updatedUA = userAnswers
-            .setValue(DeclarationTypePage, declarationType)
-            .setValue(GuaranteeTypePage(index), guaranteeType)
-            .setValue(OtherReferencePage(index), otherRefNum)
-            .removeValue(ReferenceNumberPage(index))
-
-          setExistingUserAnswers(updatedUA)
-
-          val request   = FakeRequest(POST, removeGuaranteeYesNoRoute).withFormUrlEncodedBody(("value", ""))
-          val boundForm = form.bind(Map("value" -> ""))
+          val request = FakeRequest(POST, removeGuaranteeYesNoRoute)
+            .withFormUrlEncodedBody(("value", "false"))
 
           val result = route(app, request).value
 
-          status(result) mustEqual BAD_REQUEST
+          status(result) mustEqual SEE_OTHER
 
-          val view = injector.instanceOf[RemoveGuaranteeYesNoView]
+          redirectLocation(result).value mustEqual
+            controllers.routes.AddAnotherGuaranteeController.onPageLoad(lrn).url
 
-          contentAsString(result) mustEqual
-            view(boundForm, lrn, Some(Seq(s"${guaranteeType.toString}", otherRefNum)), index)(request, messages).toString
-      }
+          verify(mockSessionRepository, never()).set(any())(any())
+        }
     }
+
+    "must return a Bad Request and errors when invalid data is submitted" in
+      forAll(arbitraryGuaranteeAnswers(emptyUserAnswers, index)) { userAnswers =>
+        val declarationType = arbitrary[String](arbitraryNonTIRDeclarationType).sample.value
+        val updatedUA = userAnswers
+          .setValue(DeclarationTypePage, declarationType)
+          .setValue(GuaranteeTypePage(index), guaranteeType)
+          .setValue(OtherReferencePage(index), otherRefNum)
+          .removeValue(ReferenceNumberPage(index))
+
+        setExistingUserAnswers(updatedUA)
+
+        val request   = FakeRequest(POST, removeGuaranteeYesNoRoute).withFormUrlEncodedBody(("value", ""))
+        val boundForm = form.bind(Map("value" -> ""))
+
+        val result = route(app, request).value
+
+        status(result) mustEqual BAD_REQUEST
+
+        val view = injector.instanceOf[RemoveGuaranteeYesNoView]
+
+        contentAsString(result) mustEqual
+          view(boundForm, lrn, Some(Seq(s"${guaranteeType.toString}", otherRefNum)), index)(request, messages).toString
+      }
 
     "must redirect to Session Expired for a GET" - {
       "when no existing data is found" in {
@@ -205,4 +201,5 @@ class RemoveGuaranteeYesNoControllerSpec extends SpecBase with AppWithDefaultMoc
       }
     }
   }
+
 }

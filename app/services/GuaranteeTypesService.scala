@@ -28,7 +28,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class GuaranteeTypesService @Inject() (
-  referenceDataConnector: ReferenceDataConnector
+    referenceDataConnector: ReferenceDataConnector
 )(implicit ec: ExecutionContext) {
 
   private def filter(guaranteeTypes: Seq[GuaranteeType], userAnswers: UserAnswers): Seq[GuaranteeType] = {
@@ -51,4 +51,5 @@ class GuaranteeTypesService @Inject() (
     referenceDataConnector
       .getGuaranteeType(code)
       .map(_.resolve())
+
 }

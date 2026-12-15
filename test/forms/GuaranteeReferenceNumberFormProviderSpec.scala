@@ -37,30 +37,38 @@ class GuaranteeReferenceNumberFormProviderSpec extends StringFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form,
-      fieldName,
-      stringsWithMaxLength(maxRefNumberLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form,
+        fieldName,
+        stringsWithMaxLength(maxRefNumberLength)
+      )
     )
 
-    behave like fieldWithMaxLength(
-      form,
-      fieldName,
-      maxLength = maxRefNumberLength,
-      lengthError = FormError(fieldName, lengthKey, Seq(maxRefNumberLength))
+    behave.like(
+      fieldWithMaxLength(
+        form,
+        fieldName,
+        maxLength = maxRefNumberLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(maxRefNumberLength))
+      )
     )
 
-    behave like mandatoryField(
-      form,
-      fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form,
+        fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldWithInvalidCharacters(
-      form,
-      fieldName,
-      error = FormError(fieldName, invalidCharactersKey, Seq(alphaNumericRegex.regex)),
-      maxRefNumberLength
+    behave.like(
+      fieldWithInvalidCharacters(
+        form,
+        fieldName,
+        error = FormError(fieldName, invalidCharactersKey, Seq(alphaNumericRegex.regex)),
+        maxRefNumberLength
+      )
     )
 
     "must remove spaces on bound strings" in {
@@ -81,4 +89,5 @@ class GuaranteeReferenceNumberFormProviderSpec extends StringFieldBehaviours {
       result.errors must contain(FormError(fieldName, invalidGRNKey, Seq(referenceNumberFormatRegex.regex)))
     }
   }
+
 }

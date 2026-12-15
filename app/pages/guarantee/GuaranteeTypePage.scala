@@ -49,8 +49,9 @@ case class GuaranteeTypePage(index: Index) extends QuestionPage[GuaranteeType] {
     }
 
   override def route(userAnswers: UserAnswers, mode: Mode): Option[Call] =
-    userAnswers.get(DeclarationTypePage) map {
+    userAnswers.get(DeclarationTypePage).map {
       case TIR => controllers.routes.GuaranteeAddedTIRController.onPageLoad(userAnswers.lrn)
       case _   => routes.GuaranteeTypeController.onPageLoad(userAnswers.lrn, mode, index)
     }
+
 }

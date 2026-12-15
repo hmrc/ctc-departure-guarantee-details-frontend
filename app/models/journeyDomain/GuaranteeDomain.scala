@@ -47,6 +47,7 @@ sealed trait GuaranteeDomain extends JourneyDomainModel {
       case Some(value) =>
         value.route(userAnswers, mode)
     }
+
 }
 
 object GuaranteeDomain {
@@ -60,29 +61,29 @@ object GuaranteeDomain {
           .apply(_)
           .map(_.to(GuaranteeOfTypesAB(_)(index)))
       case _ =>
-        GuaranteeTypePage(index).reader.to {
-          guaranteeType =>
-            guaranteeType.code match {
-              case WaiverByAgreementGuarantee =>
-                GuaranteeOfTypesAB.userAnswersReader(index, guaranteeType)
-              case WaiverGuarantee | ComprehensiveGuarantee | IndividualInFormOfUndertakingGuarantee | IndividualInFormOfVouchersGuarantee |
-                  IndividualForMultipleUsagesGuarantee =>
-                GuaranteeOfTypes01249.userAnswersReader(index, guaranteeType)
-              case WaiverImportExportGuarantee =>
-                GuaranteeOfType5.userAnswersReader(index, guaranteeType)
-              case NotRequiredByPublicBodiesGuarantee =>
-                GuaranteeOfType8.userAnswersReader(index, guaranteeType)
-              case CashDepositGuarantee =>
-                GuaranteeOfType3.userAnswersReader(index, guaranteeType)
-              case code =>
-                UserAnswersReader.error[GuaranteeDomain](GuaranteeTypePage(index), Some(s"Guarantee type of $code not valid"))
-            }
+        GuaranteeTypePage(index).reader.to { guaranteeType =>
+          guaranteeType.code match {
+            case WaiverByAgreementGuarantee =>
+              GuaranteeOfTypesAB.userAnswersReader(index, guaranteeType)
+            case WaiverGuarantee | ComprehensiveGuarantee | IndividualInFormOfUndertakingGuarantee |
+                IndividualInFormOfVouchersGuarantee | IndividualForMultipleUsagesGuarantee =>
+              GuaranteeOfTypes01249.userAnswersReader(index, guaranteeType)
+            case WaiverImportExportGuarantee =>
+              GuaranteeOfType5.userAnswersReader(index, guaranteeType)
+            case NotRequiredByPublicBodiesGuarantee =>
+              GuaranteeOfType8.userAnswersReader(index, guaranteeType)
+            case CashDepositGuarantee =>
+              GuaranteeOfType3.userAnswersReader(index, guaranteeType)
+            case code =>
+              UserAnswersReader
+                .error[GuaranteeDomain](GuaranteeTypePage(index), Some(s"Guarantee type of $code not valid"))
+          }
         }
     }
   // scalastyle:on cyclomatic.complexity
 
   case class GuaranteeOfTypesAB(
-    `type`: GuaranteeType
+      `type`: GuaranteeType
   )(override val index: Index)
       extends GuaranteeDomain {
 
@@ -93,13 +94,14 @@ object GuaranteeDomain {
 
     def userAnswersReader(index: Index, guaranteeType: GuaranteeType): Read[GuaranteeDomain] =
       UserAnswersReader.success(GuaranteeOfTypesAB(guaranteeType)(index))
+
   }
 
   case class GuaranteeOfTypes01249(
-    `type`: GuaranteeType,
-    grn: String,
-    liability: LiabilityDomain,
-    accessCode: String
+      `type`: GuaranteeType,
+      grn: String,
+      liability: LiabilityDomain,
+      accessCode: String
   )(override val index: Index)
       extends GuaranteeDomain
 
@@ -111,11 +113,12 @@ object GuaranteeDomain {
         LiabilityDomain.userAnswersReader(index),
         AccessCodePage(index).reader.apply(_)
       ).map(GuaranteeOfTypes01249.apply(guaranteeType, _, _, _)(index))
+
   }
 
   case class GuaranteeOfType5(
-    `type`: GuaranteeType,
-    liability: LiabilityDomain
+      `type`: GuaranteeType,
+      liability: LiabilityDomain
   )(override val index: Index)
       extends GuaranteeDomain
 
@@ -125,12 +128,13 @@ object GuaranteeDomain {
       LiabilityDomain
         .userAnswersReader(index)
         .map(GuaranteeOfType5.apply(guaranteeType, _)(index))
+
   }
 
   case class GuaranteeOfType8(
-    `type`: GuaranteeType,
-    otherReference: String,
-    liability: LiabilityDomain
+      `type`: GuaranteeType,
+      otherReference: String,
+      liability: LiabilityDomain
   )(override val index: Index)
       extends GuaranteeDomain
 
@@ -141,6 +145,7 @@ object GuaranteeDomain {
         OtherReferencePage(index).reader,
         LiabilityDomain.userAnswersReader(index)
       ).map(GuaranteeOfType8.apply(guaranteeType, _, _)(index))
+
   }
 
   sealed trait GuaranteeOfType3 extends GuaranteeDomain
@@ -152,12 +157,13 @@ object GuaranteeDomain {
         case true  => GuaranteeOfType3WithReference.userAnswersReader(index, guaranteeType)
         case false => GuaranteeOfType3WithoutReference.userAnswersReader(index, guaranteeType)
       }
+
   }
 
   case class GuaranteeOfType3WithReference(
-    `type`: GuaranteeType,
-    otherReference: String,
-    liability: LiabilityDomain
+      `type`: GuaranteeType,
+      otherReference: String,
+      liability: LiabilityDomain
   )(override val index: Index)
       extends GuaranteeOfType3
 
@@ -168,10 +174,11 @@ object GuaranteeDomain {
         OtherReferencePage(index).reader,
         LiabilityDomain.userAnswersReader(index)
       ).map(GuaranteeOfType3WithReference.apply(guaranteeType, _, _)(index))
+
   }
 
   case class GuaranteeOfType3WithoutReference(
-    `type`: GuaranteeType
+      `type`: GuaranteeType
   )(override val index: Index)
       extends GuaranteeOfType3
 
@@ -179,5 +186,7 @@ object GuaranteeDomain {
 
     def userAnswersReader(index: Index, guaranteeType: GuaranteeType): Read[GuaranteeDomain] =
       UserAnswersReader.success(guaranteeType).map(GuaranteeOfType3WithoutReference(_)(index))
+
   }
+
 }

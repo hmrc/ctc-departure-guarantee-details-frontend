@@ -27,7 +27,11 @@ import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.external.DeclarationTypePage
 import pages.guarantee.*
 
-class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks with Generators {
+class GuaranteeViewModelSpec
+    extends SpecBase
+    with AppWithDefaultMockFixtures
+    with ScalaCheckPropertyChecks
+    with Generators {
 
   "apply" - {
 
@@ -36,12 +40,11 @@ class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
         "must return 1 row" in {
           val initialAnswers = emptyUserAnswers.setValue(DeclarationTypePage, TIR)
 
-          forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) {
-            answers =>
-              val result  = GuaranteeViewModel(answers, index)
-              val section = result.section
-              section.sectionTitle mustNot be(defined)
-              section.rows.length mustEqual 1
+          forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) { answers =>
+            val result  = GuaranteeViewModel(answers, index)
+            val section = result.section
+            section.sectionTitle mustNot be(defined)
+            section.rows.length mustEqual 1
           }
         }
       }
@@ -57,12 +60,11 @@ class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
               .setValue(DeclarationTypePage, declarationType)
               .setValue(GuaranteeTypePage(index), guaranteeType)
 
-            forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) {
-              answers =>
-                val result  = GuaranteeViewModel(answers, index)
-                val section = result.section
-                section.sectionTitle mustNot be(defined)
-                section.rows.length mustEqual 5
+            forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) { answers =>
+              val result  = GuaranteeViewModel(answers, index)
+              val section = result.section
+              section.sectionTitle mustNot be(defined)
+              section.rows.length mustEqual 5
             }
           }
         }
@@ -75,12 +77,11 @@ class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
               .setValue(DeclarationTypePage, declarationType)
               .setValue(GuaranteeTypePage(index), guaranteeType)
 
-            forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) {
-              answers =>
-                val result  = GuaranteeViewModel(answers, index)
-                val section = result.section
-                section.sectionTitle mustNot be(defined)
-                section.rows.length mustEqual 3
+            forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) { answers =>
+              val result  = GuaranteeViewModel(answers, index)
+              val section = result.section
+              section.sectionTitle mustNot be(defined)
+              section.rows.length mustEqual 3
             }
           }
         }
@@ -93,12 +94,11 @@ class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
               .setValue(DeclarationTypePage, declarationType)
               .setValue(GuaranteeTypePage(index), guaranteeType)
 
-            forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) {
-              answers =>
-                val result  = GuaranteeViewModel(answers, index)
-                val section = result.section
-                section.sectionTitle mustNot be(defined)
-                section.rows.length mustEqual 1
+            forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) { answers =>
+              val result  = GuaranteeViewModel(answers, index)
+              val section = result.section
+              section.sectionTitle mustNot be(defined)
+              section.rows.length mustEqual 1
             }
           }
         }
@@ -111,12 +111,11 @@ class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
               .setValue(DeclarationTypePage, declarationType)
               .setValue(GuaranteeTypePage(index), guaranteeType)
 
-            forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) {
-              answers =>
-                val result  = GuaranteeViewModel(answers, index)
-                val section = result.section
-                section.sectionTitle mustNot be(defined)
-                section.rows.length mustEqual 4
+            forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) { answers =>
+              val result  = GuaranteeViewModel(answers, index)
+              val section = result.section
+              section.sectionTitle mustNot be(defined)
+              section.rows.length mustEqual 4
             }
           }
         }
@@ -131,12 +130,11 @@ class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
                 .setValue(GuaranteeTypePage(index), guaranteeType)
                 .setValue(OtherReferenceYesNoPage(index), true)
 
-              forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) {
-                answers =>
-                  val result  = GuaranteeViewModel(answers, index)
-                  val section = result.section
-                  section.sectionTitle mustNot be(defined)
-                  section.rows.length mustEqual 5
+              forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) { answers =>
+                val result  = GuaranteeViewModel(answers, index)
+                val section = result.section
+                section.sectionTitle mustNot be(defined)
+                section.rows.length mustEqual 5
               }
             }
           }
@@ -148,12 +146,11 @@ class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
                 .setValue(GuaranteeTypePage(index), guaranteeType)
                 .setValue(OtherReferenceYesNoPage(index), false)
 
-              forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) {
-                answers =>
-                  val result  = GuaranteeViewModel(answers, index)
-                  val section = result.section
-                  section.sectionTitle mustNot be(defined)
-                  section.rows.length mustEqual 2
+              forAll(arbitraryGuaranteeAnswers(initialAnswers, index)) { answers =>
+                val result  = GuaranteeViewModel(answers, index)
+                val section = result.section
+                section.sectionTitle mustNot be(defined)
+                section.rows.length mustEqual 2
               }
             }
           }
@@ -161,4 +158,5 @@ class GuaranteeViewModelSpec extends SpecBase with AppWithDefaultMockFixtures wi
       }
     }
   }
+
 }

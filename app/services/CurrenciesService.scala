@@ -25,7 +25,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class CurrenciesService @Inject() (
-  referenceDataConnector: ReferenceDataConnector
+    referenceDataConnector: ReferenceDataConnector
 )(implicit ec: ExecutionContext) {
 
   def getCurrencyCodes()(implicit hc: HeaderCarrier): Future[SelectableList[CurrencyCode]] =
@@ -33,4 +33,5 @@ class CurrenciesService @Inject() (
       .getCurrencyCodes()
       .map(_.resolve())
       .map(SelectableList(_))
+
 }

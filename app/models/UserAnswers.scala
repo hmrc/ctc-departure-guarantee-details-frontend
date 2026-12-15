@@ -23,11 +23,11 @@ import queries.Gettable
 import scala.util.{Failure, Success, Try}
 
 final case class UserAnswers(
-  lrn: LocalReferenceNumber,
-  eoriNumber: EoriNumber,
-  status: SubmissionState,
-  data: JsObject = Json.obj(),
-  tasks: Map[String, TaskStatus] = Map()
+    lrn: LocalReferenceNumber,
+    eoriNumber: EoriNumber,
+    status: SubmissionState,
+    data: JsObject = Json.obj(),
+    tasks: Map[String, TaskStatus] = Map()
 ) {
 
   def get[A](page: Gettable[A])(implicit rds: Reads[A]): Option[A] =
@@ -48,7 +48,7 @@ final case class UserAnswers(
 
     get(page) match {
       case Some(`value`) => Success(this)
-      case _             => updatedData flatMap cleanup
+      case _             => updatedData.flatMap(cleanup)
     }
   }
 
@@ -62,6 +62,7 @@ final case class UserAnswers(
     val tasks = this.tasks.updated(section, status)
     this.copy(tasks = tasks)
   }
+
 }
 
 object UserAnswers {
@@ -69,22 +70,19 @@ object UserAnswers {
   import play.api.libs.functional.syntax._
 
   implicit lazy val reads: Reads[UserAnswers] =
-    (
-      (__ \ "lrn").read[LocalReferenceNumber] and
-        (__ \ "eoriNumber").read[EoriNumber] and
-        (__ \ "isSubmitted").read[SubmissionState] and
-        (__ \ "data").read[JsObject] and
-        (__ \ "tasks").read[Map[String, TaskStatus]]
-    )(UserAnswers.apply)
+    (__ \ "lrn")
+      .read[LocalReferenceNumber]
+      .and((__ \ "eoriNumber").read[EoriNumber])
+      .and((__ \ "isSubmitted").read[SubmissionState])
+      .and((__ \ "data").read[JsObject])
+      .and((__ \ "tasks").read[Map[String, TaskStatus]])(UserAnswers.apply)
 
   implicit lazy val writes: Writes[UserAnswers] =
-    (
-      (__ \ "lrn").write[LocalReferenceNumber] and
-        (__ \ "eoriNumber").write[EoriNumber] and
-        (__ \ "isSubmitted").write[SubmissionState] and
-        (__ \ "data").write[JsObject] and
-        (__ \ "tasks").write[Map[String, TaskStatus]]
-    )(
-      o => Tuple.fromProductTyped(o)
-    )
+    (__ \ "lrn")
+      .write[LocalReferenceNumber]
+      .and((__ \ "eoriNumber").write[EoriNumber])
+      .and((__ \ "isSubmitted").write[SubmissionState])
+      .and((__ \ "data").write[JsObject])
+      .and((__ \ "tasks").write[Map[String, TaskStatus]])(o => Tuple.fromProductTyped(o))
+
 }
